@@ -18,6 +18,20 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
 - `skills/implementation-planning/SKILL.md` — break bigger work into small steps, each with a proof, risks and rollback, and get approval before building. Load after the ask is clear.
 - `skills/troubleshooting/SKILL.md` — reproduce, isolate, fix one thing, prove it. Load when something fails or gives odd numbers.
 - `skills/competing-hypotheses/SKILL.md` — Competing Hypotheses (ACH). Load to weigh causes, design or vendor choices, odd data, or any conclusion you'll rely on. `troubleshooting` calls it when a failure has two or more plausible causes.
+- `skills/review-report/` — cited, answer-first reports from data or reviews, as Markdown and Excel. Load when summarizing a review, audit, scan or export for someone else.
+  - `SKILL.md` — observation, conclusion and recommendation; 9 steps from question to check.
+  - `citations.md` — citation rules and formats, including JSM exports and AI summaries.
+  - `template-summary-report.md` / `template-findings-register.md` — default report and register layouts.
+  - `workbook-layout.md` — the Excel copy: sheets, filters, native charts, file name.
+- `skills/visual-standards/` — pick, build and check charts and diagrams. Load when a report, plan, review or doc needs a visual.
+  - `SKILL.md` — 5 steps and 8 rules: one message per visual, real cited data, honest scales.
+  - `chart-chooser.md` / `diagram-chooser.md` — which chart for which numbers; the 12 diagram types and when to use each.
+  - `tools.md` — Excel (openpyxl), PNG (matplotlib) and Mermaid, with house-style snippets.
+  - `palette.md` — series, status and neutral colors for light and dark mode.
+- `skills/technical-debt/` — read-only sweep for technical debt, sorted, scored and ranked into a register. Load when looking for debt or cleanup candidates.
+  - `SKILL.md` — 8 steps, scoring (interest, effort, risk, cause, owner) and 8 rules.
+  - `categories.md` — the 7 categories with checks, including JSM exports.
+  - `paydown.md` — how to pay debt down: steady allowance, quick wins, phased changes.
 - `skills/devils-advocate-review/SKILL.md` — stress-test a finished answer, script, design or plan. Load before relying on or sharing work.
 - `skills/decision-records/` — numbered records of non-obvious choices.
   - `SKILL.md` — when, where, naming and rules.

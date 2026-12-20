@@ -15,6 +15,9 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `implementation-planning` | Small steps with proof, risks and rollback, approved before building | Work with more than 3 steps, more than one file or system, or any data change |
 | `troubleshooting` | Reproduce, isolate, fix one thing, prove it | A script, job, report or feed fails or gives odd numbers |
 | `competing-hypotheses` | Test several explanations or options against the evidence | Weighing causes or options, odd data; `troubleshooting` calls it for failures |
+| `review-report` | Cited, answer-first reports in Markdown and Excel; conclusions only after hypotheses | Summarizing a review, audit, scan, export or data analysis for someone else |
+| `visual-standards` | Pick, build and check charts and diagrams; light and dark palette | A report, plan, review or doc needs a chart or diagram |
+| `technical-debt` | Read-only debt sweep: 7 categories, scored by weekly cost, ranked register | Looking for debt, cleanup candidates or recurring pain in scripts, packages, endpoints, docs, processes or JSM data |
 | `devils-advocate-review` | Stress-test one finished piece of work | Before relying on or sharing work |
 | `decision-records` | Short numbered records of non-obvious choices | A design choice is made |
 | `coding-principles` | Language-neutral reuse rules (rule of three) | Any coding work, with the language skill |

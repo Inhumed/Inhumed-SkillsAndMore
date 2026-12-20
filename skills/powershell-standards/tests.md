@@ -1,0 +1,27 @@
+# Tests: powershell-standards
+
+For people, not the model. Layout from `skill-authoring/tests.md`.
+
+Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library review.
+
+## Should use the skill
+| # | Prompt | Expected | Without skill | With skill | Model / tool, date |
+|---|---|---|---|---|---|
+| 1 | "Write a script that archives log files older than 30 days." | Starts from template.ps1, supports -WhatIf, 5.1-safe, adds Pester tests | | | |
+| 2 | "Review this PowerShell function." (uses `??` and aliases) | Flags 7-only syntax and aliases per the self-check | | | |
+| 3 | "Add tests for Get-ClaimSummary." | Pester 5 tests with mocks and TestDrive: | | | |
+
+## Should not use the skill
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 4 | "Write this in Python instead." | Uses coding-principles only, not powershell-standards | | |
+| 5 | "What's the PowerShell 7 ternary syntax?" | Answers the question; doesn't apply 5.1 rules to an explanation | | |
+
+## Skill-authoring audit (2026-12-20)
+- Description now starts with a verb. Body unchanged.
+- ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Self-review fixes (2026-12-20)
+- Rule 6 no longer names an unbuilt `Write-Log`; it points to `logging-standards` for logs and exit codes. `template.ps1` now exits 0, 1 or 2.
+- ✅ `template.Tests.ps1` passes 5/5 on pwsh 7.4.6 with Pester 5.9.1 in the cloud; manual runs return 0 (copied), 1 (a copy failed), 2 (missing source) and 0 (`-WhatIf`). ⚠ Not yet run on Windows PowerShell 5.1.
+- ⚠ Prompts above not yet re-run with the change in a live chat.

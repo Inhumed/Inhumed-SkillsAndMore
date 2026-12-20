@@ -1,0 +1,49 @@
+{
+  "checked": 4,
+  "errors": 6,
+  "warnings": 1,
+  "findings": [
+    {
+      "skill": "bad-skill",
+      "check": "name-matches-folder",
+      "level": "error",
+      "message": "Name 'wrong-name' does not match folder 'bad-skill'. Tools skip the skill silently."
+    },
+    {
+      "skill": "bad-skill",
+      "check": "description",
+      "level": "error",
+      "message": "Description is 401 characters; the limit is 400."
+    },
+    {
+      "skill": "bad-skill",
+      "check": "word-budget",
+      "level": "error",
+      "message": "Body is 604 words; the cap is 600."
+    },
+    {
+      "skill": "bad-skill",
+      "check": "tests-file",
+      "level": "error",
+      "message": "tests.md is missing."
+    },
+    {
+      "skill": "bad-skill",
+      "check": "index-line",
+      "level": "error",
+      "message": "No line for this skill in skill-index."
+    },
+    {
+      "skill": "bad-skill",
+      "check": "file-mentioned",
+      "level": "warning",
+      "message": "notes.md is not mentioned in SKILL.md, so the model won't know when to read it."
+    },
+    {
+      "skill": "no-frontmatter",
+      "check": "frontmatter",
+      "level": "error",
+      "message": "SKILL.md has no frontmatter between --- lines."
+    }
+  ]
+}

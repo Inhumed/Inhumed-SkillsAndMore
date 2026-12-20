@@ -1,0 +1,64 @@
+# Copy into a repo as .gitignore
+
+# --- Secrets and credentials (never commit) ---
+*.env
+.env*
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.kdbx
+*credential*
+*secret*
+*password*
+# ...but keep scripts whose names contain those words, like Get-SecretValue.ps1
+!*.ps1
+!*.psm1
+*.publishsettings
+appsettings.*.json
+*.local.psd1
+
+# --- Data files (may hold member or patient data) ---
+# Commit sample data only, from a sanitized folder such as tests\data\.
+*.csv
+*.xlsx
+*.xls
+*.mdb
+*.accdb
+*.bak
+*.sql.gz
+!tests/data/**
+
+# --- Logs and output ---
+*.log
+logs/
+output/
+TestResults/
+testResults.xml
+coverage.xml
+
+# --- PowerShell / .NET build ---
+bin/
+obj/
+*.nupkg
+
+# --- Windows ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- Editors ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.vs/
+*.swp
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/

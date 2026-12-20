@@ -1,0 +1,81 @@
+# SkillsAndMore
+
+Portable governance and working skills, written in plain Markdown so they work in Claude, Copilot or any other LLM.
+
+## Layout
+
+Start with `skills/skill-index/SKILL.md`: it lists every skill and when to load it. `governance` and `phi-safety` are always on.
+
+Every skill folder also has a `tests.md`: the prompts that prove the skill works, and their results. It is for people; the model doesn't need to load it.
+
+- `skills/skill-index/SKILL.md` — one-line index of every skill.
+- `skills/governance/SKILL.md` — the 5 core rules and icon legend. Load at the start of every thread.
+- `skills/governance/law-mapping.md` — how the original 16 laws map to the 5 rules. For your reference only; the model does not need it.
+- `skills/phi-safety/` — spot, stop, replace and redact member data. Always on.
+  - `SKILL.md` — HIPAA identifier checklist, stop rule, masking, keep it out of code.
+  - `fake-sample-data.md` — obviously fake records for tests, examples and docs.
+- `skills/requirements-clarification/SKILL.md` — ask sharp questions and confirm a brief before work starts. Load for vague asks or anything that changes data.
+- `skills/implementation-planning/SKILL.md` — break bigger work into small steps, each with a proof, risks and rollback, and get approval before building. Load after the ask is clear.
+- `skills/troubleshooting/SKILL.md` — reproduce, isolate, fix one thing, prove it. Load when something fails or gives odd numbers.
+- `skills/competing-hypotheses/SKILL.md` — Competing Hypotheses (ACH). Load to weigh causes, design or vendor choices, odd data, or any conclusion you'll rely on. `troubleshooting` calls it when a failure has two or more plausible causes.
+- `skills/devils-advocate-review/SKILL.md` — stress-test a finished answer, script, design or plan. Load before relying on or sharing work.
+- `skills/decision-records/` — numbered records of non-obvious choices.
+  - `SKILL.md` — when, where, naming and rules.
+  - `template.md` — copy into a project's `docs/decisions/`.
+- `skills/coding-principles/SKILL.md` — language-neutral reuse rules (rule of three). Load with any coding skill.
+- `skills/powershell-standards/` — PowerShell 5.1 rules. Load whenever a task involves PowerShell.
+  - `SKILL.md` — naming, layout, safety, 5.1 compatibility, Pester testing, comments, Git, self-check.
+  - `template.ps1` / `template.Tests.ps1` — starting skeletons for a script and its Pester 5 tests.
+  - `PSScriptAnalyzerSettings.psd1` — linter settings that flag anything invalid in 5.1.
+- `skills/python-standards/` — Python 3.12 rules. Load whenever a task involves Python.
+  - `SKILL.md` — naming, safety, parameters, secrets, output, data files, dependencies, pytest, self-check.
+  - `template.py` / `test_template.py` — starting skeletons for a data script and its pytest tests.
+  - `pyproject.toml` — ruff linter settings (ruff 0.17.7 or later).
+- `skills/logging-standards/` — where logs go, file names, line format, audit lines, retention and exit codes. Load for any script, installer or job that writes a log.
+  - `SKILL.md` — the 8 rules, shared module and self-check.
+  - `exit-codes.md` — Deployment wrapper and pass-through exit codes for BMC packages.
+  - `folders.md` — the `C:\Install` layout for BMC packages (Applications, Dependencies, Tools, Configurations, Fixes, Provisioning, plus Logs).
+- `skills/project-docs/` — READMEs, run steps, BMC deployment sections and change notes. Load when starting or handing over a project, or packaging for BMC.
+  - `SKILL.md` — the 8 rules, example and self-check.
+  - `template-readme.md` / `template-changelog.md` — copy into a project as `README.md` / `CHANGELOG.md`.
+- `skills/git-standards/` — Git rules for commits, branches, GitHub or share remotes, secrets and Windows files. Load whenever a task involves Git.
+  - `SKILL.md` — rules 1-8 and LLM guardrails.
+  - `remotes.md` — creating a share remote, GitHub and share practices. Read when setting up a remote or merging.
+  - `gitignore.template` / `gitattributes.template` — copy into a repo as `.gitignore` / `.gitattributes`.
+  - `pull_request_template.md` — GitHub PR template, doubles as the merge checklist for share repos.
+- `skills/memory-curation/` — review saved assistant memories and draft a shorter replacement set. Load when memory is full, stale or being re-seeded.
+  - `SKILL.md` — tests T0-T6, dispositions, output and stop rule.
+- `skills/skill-authoring/` — how to write, revise or review a skill. Load when creating or fixing a skill.
+  - `SKILL.md` — 8 steps from intent to pull request, description format, word budget.
+  - `template.md` — blank skeleton for a new skill.
+  - `tests.md` — test prompts and results; the layout every skill's `tests.md` copies.
+  - `scripts.md` — when a skill should bundle a script, and the contract its PowerShell and Python versions share.
+  - `template-script.ps1` / `template_script.py` (+ their tests) — matching starting skeletons for a skill's script.
+  - `scripts/Test-Skill.ps1` / `scripts/check_skill.py` — skill checker: name, description, word budget, tests.md, index and README lines, real-looking SSNs. Run before opening a PR.
+
+## Check the skills
+
+Run the checker from the repo root before opening a pull request. It changes nothing.
+
+```
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\skill-authoring\scripts\Test-Skill.ps1
+python skills/skill-authoring/scripts/check_skill.py
+```
+
+Add `-Skill <name>` / `--skill <name>` to check one skill. Exit codes: 0 no errors (warnings allowed), 1 errors found, 2 could not run. ⚠ The PowerShell version hasn't been run on Windows PowerShell 5.1 yet.
+
+## Decisions
+
+Non-obvious choices about this library are recorded in `docs/decisions/`, per `skills/decision-records/SKILL.md`.
+
+## Adding a skill
+
+Follow `skills/skill-authoring/SKILL.md`. A file meant only for people, like `tests.md`, starts with "For people, not the model." so the checker doesn't expect SKILL.md to point to it. In short: the folder name and `name` must match, keep it short and plain, test it, and add a line for it in `skills/skill-index/SKILL.md`.
+
+## Repository
+
+Public repo: https://github.com/Inhumed/Inhumed-SkillsAndMore. Changes follow `skills/git-standards/SKILL.md`: short-lived branches, `type: summary` commits, and pull requests into `main`.
+
+## License
+
+GPL-3.0 (see `LICENSE`). You're free to use, change and share these skills. If you share a changed version, it must stay under GPL-3.0 with its source open.

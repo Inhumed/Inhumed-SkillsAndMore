@@ -1,0 +1,30 @@
+# SkillsAndMore .gitattributes (from skills/git-standards/gitattributes.template)
+
+# Let Git normalize text files it detects.
+* text=auto
+
+# PowerShell: always Windows line endings so 5.1 scripts behave the same everywhere.
+# Git changes only line endings; the BOM and encoding are left as they are.
+*.ps1    text eol=crlf
+*.psm1   text eol=crlf
+*.psd1   text eol=crlf
+*.ps1xml text eol=crlf
+*.cmd    text eol=crlf
+*.bat    text eol=crlf
+
+# Plain text and docs
+*.md   text
+*.json text
+*.xml  text
+*.yml  text
+
+# Binary: never touch
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.zip  binary
+*.dll  binary
+*.exe  binary
+*.docx binary
+*.xlsx binary
+*.pdf  binary

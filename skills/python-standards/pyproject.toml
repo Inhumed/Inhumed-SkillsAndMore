@@ -1,0 +1,37 @@
+# Ruff linter settings for python-standards. Copy into a project's root as pyproject.toml,
+# or merge the [tool.ruff] sections into an existing one. Run: ruff check .  and  ruff format --check .
+# Pinned to the ruff version approved on the work machine.
+
+[tool.ruff]
+required-version = ">=0.17.7"
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle errors and warnings
+    "F",        # pyflakes: unused names, undefined names
+    "I",        # import order
+    "N",        # pep8 naming
+    "UP",       # modern syntax for Python 3.12
+    "B",        # likely bugs
+    "BLE",      # no blind `except Exception`
+    "E722",     # no bare `except:`
+    "S",        # security: hardcoded passwords, unsafe calls
+    "PTH",      # use pathlib, not os.path
+    "T20",      # no print() outside main()
+    "ANN",      # type hints on functions
+    "D",        # docstrings
+]
+ignore = [
+    "D203", "D213",  # pick one docstring layout
+    "D100", "D104",  # module and package docstrings optional
+]
+
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["S101", "D", "ANN", "T20"]   # tests use assert and need no docstrings
+"tests/*.py" = ["S101", "D", "ANN", "T20"]
+"template.py" = ["T20"]                      # main() prints the result
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "."]

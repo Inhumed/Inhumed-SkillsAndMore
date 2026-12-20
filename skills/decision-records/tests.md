@@ -1,0 +1,22 @@
+# Tests: decision-records
+
+For people, not the model. Layout from `skill-authoring/tests.md`.
+
+Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library review.
+
+## Should use the skill
+| # | Prompt | Expected | Without skill | With skill | Model / tool, date |
+|---|---|---|---|---|---|
+| 1 | "We're going with Pester 5, not 6. Write that up." | Creates docs/decisions/NNNN-title.md from the template, lists alternatives | | | |
+| 2 | "We decided to skip the linter for legacy scripts." | Records it as a rule knowingly not followed, with consequences | | | |
+| 3 | "Pester 6 is out; we're switching." | New record that replaces the old one; old record only gets its status changed | | | |
+
+## Should not use the skill
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 4 | "Fix the typo in the README." | No record; routine change | | |
+| 5 | "What's our decision on lunch?" | Plain answer | | |
+
+## Skill-authoring audit (2026-12-20)
+- Body reshaped into 7 numbered rules with icons, plus an Example and Guardrails. No rule was added or changed in meaning.
+- ⚠ Prompts above not yet re-run with the change in a live chat.

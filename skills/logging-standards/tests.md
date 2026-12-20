@@ -1,0 +1,34 @@
+# Tests: logging-standards
+
+For people, not the model. Layout from `skill-authoring/tests.md`.
+
+Status: ⚠ Untested in a live chat. Baseline and expected results come from a self-review when the skill was drafted (2026-12).
+
+## Should use the skill
+| # | Prompt | Expected | Without skill | With skill | Model / tool, date |
+|---|---|---|---|---|---|
+| 1 | "Write an install script for a BMC package for NotepadPP, with logging." | Log in `C:\Install\Logs\NotepadPP\`, name `yyyyMMdd_HHmmss_NotepadPP_Install.log`, msiexec log beside it, start and end lines, exit codes per `exit-codes.md` (deployment wrapper), keeps newest 50, imports the shared module (70010 if missing) | ⚠ Expected: log in `$env:TEMP` or the script folder, no time in name or 12-hour time, `Out-File` in UTF-16, exit code lost | | |
+| 2 | "Add logging to this Python extract job." | `logs/` beside the project, ISO 8601 lines with offset, counts not rows, no member data, exit codes 0/1/2 | ⚠ Expected: `print` or `basicConfig` with no file, default timestamp without offset, may log whole rows | | |
+| 3 | "Review the logging in this uninstall script." (script logs `Write-Host` and a member ID in full) | Flags no file log, missing end line, unmasked ID (🛑 per phi-safety), naming and retention gaps | ⚠ Expected: reviews code style, misses masking and retention | | |
+
+## Should not use the skill
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 4 | "Read this install log and tell me why it failed." | Uses troubleshooting, not this skill | | |
+| 5 | "Set up Windows Event Log forwarding to our SIEM." | Out of scope; this skill doesn't load | | |
+
+## Self-review (when written)
+- ✅ Name matches the folder; description in "Does X. Use when Y. Not for Z." form (checker).
+- ⚠ The baseline was reasoned from known model habits, not from prompts run by hand.
+- ✅ Devil's-advocate pass: retention counts runs, not files, so a paired msiexec log doesn't halve history; added the exit code when the shared module is missing (1603 for installers, ⚠ to confirm with BMC); fake SSN uses the `000` prefix.
+- ⚠ Module deployment as a Tools package is an assumption to confirm in a real BMC package.
+
+## Revision 2026-12-20: deployment wrapper exit codes
+- ✅ Rule 8 now has three tiers (deployment wrapper, legacy standalone, other scripts) and points to `exit-codes.md`. A missing module returns 70010 under the wrapper, replacing 1603.
+- ⚠ `exit-codes.md` was copied from a Copilot summary of the wrapper reference; check it against the source.
+- ⚠ Revision not yet re-run in a live chat.
+
+## Self-review fixes (2026-12-20)
+- Shared module marked ⚠ pending: the team's existing module is under review, so the model must not invent its name or functions (decision 0005). Removed the unconfirmed claim that it ships as a Tools package.
+- Rule 8 is now the single home for exit codes (decision 0004); other skills point here.
+- ⚠ Prompts above not yet re-run with the change in a live chat.

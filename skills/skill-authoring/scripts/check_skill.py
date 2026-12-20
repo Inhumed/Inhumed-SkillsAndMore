@@ -1,0 +1,183 @@
+"""Check SkillsAndMore skill folders against the skill-authoring rules.
+
+Python twin of Test-Skill.ps1: same checks, same output fields, same exit codes.
+Read-only: it never changes a file.
+
+Usage:
+    python check_skill.py --path <repo root> [--skill <name>] [--json]
+
+Exit codes: 0 = no errors (warnings allowed), 1 = errors found, 2 = the script could not run.
+Requires Python 3.12, standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+import sys
+from pathlib import Path
+
+# Limits come from skills/skill-authoring/SKILL.md step 4.
+NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+NAME_MAX_CHARS = 64  # Agent Skills standard limit.
+DESCRIPTION_MAX_CHARS = 400  # SkillsAndMore rule; the standard allows 1024.
+BODY_TARGET_WORDS = 400
+BODY_MAX_WORDS = 600
+# A real-looking SSN. Fake ones start with 000 (see phi-safety), so they are skipped.
+SSN_PATTERN = re.compile(r"\b(?!000)\d{3}-\d{2}-\d{4}\b")
+SCANNED_SUFFIXES = {".md", ".ps1", ".psm1", ".psd1", ".py", ".template", ".csv", ".txt"}
+NOT_MENTIONED_FILES = {"SKILL.md", "tests.md"}
+# A file whose first lines carry this note is for people, so SKILL.md needn't point to it.
+PEOPLE_ONLY_NOTE = "for people, not the model"
+PEOPLE_ONLY_LINES = 5
+MAX_TEXT_LINES = 50  # Keep text output short; it is often read by an LLM.
+
+log = logging.getLogger("check_skill")
+
+
+def new_finding(skill: str, check: str, level: str, message: str) -> dict:
+    """Return one finding with the same fields as the PowerShell version."""
+    return {"skill": skill, "check": check, "level": level, "message": message}
+
+
+def read_frontmatter(text: str) -> tuple[dict, str] | None:
+    """Split SKILL.md into its frontmatter fields and body. Return None if there is no frontmatter."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    for end in range(1, len(lines)):
+        if lines[end].strip() == "---":
+            fields = {}
+            for line in lines[1:end]:
+                match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+                if match:
+                    fields[match.group(1)] = match.group(2).strip()
+            return fields, "\n".join(lines[end + 1:])
+    return None
+
+
+def is_people_only(file: Path) -> bool:
+    """True when the file's first lines say it is for people, not the model."""
+    head = file.read_text(encoding="utf-8-sig", errors="replace").splitlines()[:PEOPLE_ONLY_LINES]
+    return any(PEOPLE_ONLY_NOTE in line.lower() for line in head)
+
+
+def check_skill(folder: Path, index_text: str, readme_text: str) -> list[dict]:
+    """Run every check on one skill folder and return its findings."""
+    skill = folder.name
+    findings = []
+    skill_file = folder / "SKILL.md"
+    if not skill_file.is_file():
+        return [new_finding(skill, "skill-file", "error", "SKILL.md is missing.")]
+
+    text = skill_file.read_text(encoding="utf-8-sig")
+    parsed = read_frontmatter(text)
+    if parsed is None:
+        return [new_finding(skill, "frontmatter", "error", "SKILL.md has no frontmatter between --- lines.")]
+    fields, body = parsed
+
+    name = fields.get("name", "")
+    if not name:
+        findings.append(new_finding(skill, "name", "error", "Frontmatter has no name."))
+    elif not NAME_PATTERN.match(name) or len(name) > NAME_MAX_CHARS:
+        findings.append(new_finding(skill, "name", "error", f"Name '{name}' must be lowercase letters, numbers and hyphens, up to {NAME_MAX_CHARS} characters."))
+    elif name != skill:
+        findings.append(new_finding(skill, "name-matches-folder", "error", f"Name '{name}' does not match folder '{skill}'. Tools skip the skill silently."))
+
+    description = fields.get("description", "")
+    if not description:
+        findings.append(new_finding(skill, "description", "error", "Frontmatter has no description."))
+    elif len(description) > DESCRIPTION_MAX_CHARS:
+        findings.append(new_finding(skill, "description", "error", f"Description is {len(description)} characters; the limit is {DESCRIPTION_MAX_CHARS}."))
+
+    words = len(body.split())
+    if words > BODY_MAX_WORDS:
+        findings.append(new_finding(skill, "word-budget", "error", f"Body is {words} words; the cap is {BODY_MAX_WORDS}."))
+    elif words > BODY_TARGET_WORDS:
+        findings.append(new_finding(skill, "word-budget", "warning", f"Body is {words} words; the target is {BODY_TARGET_WORDS}."))
+
+    if not (folder / "tests.md").is_file():
+        findings.append(new_finding(skill, "tests-file", "error", "tests.md is missing."))
+
+    if skill != "skill-index" and f"`{skill}`" not in index_text:
+        findings.append(new_finding(skill, "index-line", "error", "No line for this skill in skill-index."))
+    if f"skills/{skill}/" not in readme_text:
+        findings.append(new_finding(skill, "readme-line", "error", "No line for this skill in the README."))
+
+    extras = [p for p in folder.iterdir() if p.is_file() and p.name not in NOT_MENTIONED_FILES]
+    for extra in sorted(extras, key=lambda p: p.name):
+        if extra.name not in text and not is_people_only(extra):
+            findings.append(new_finding(skill, "file-mentioned", "warning", f"{extra.name} is not mentioned in SKILL.md, so the model won't know when to read it."))
+
+    scanned = [p for p in folder.rglob("*") if p.is_file() and p.suffix in SCANNED_SUFFIXES]
+    for file in sorted(scanned, key=lambda p: p.relative_to(folder).as_posix()):
+        content = file.read_text(encoding="utf-8-sig", errors="replace")
+        for number, line in enumerate(content.splitlines(), start=1):
+            if SSN_PATTERN.search(line):
+                relative = file.relative_to(folder).as_posix()
+                # The value is never repeated (phi-safety): only where it is.
+                findings.append(new_finding(skill, "real-data", "error", f"Possible real SSN in {relative} line {number}."))
+    return findings
+
+
+def check_library(root: Path, only_skill: str | None = None) -> dict:
+    """Check every skill under root/skills, or one named skill, and return the summary."""
+    skills_dir = root / "skills"
+    if not skills_dir.is_dir():
+        raise FileNotFoundError(f"No skills folder under {root}. Pass the repo root with --path.")
+    index_file = skills_dir / "skill-index" / "SKILL.md"
+    index_text = index_file.read_text(encoding="utf-8-sig") if index_file.is_file() else ""
+    readme_file = root / "README.md"
+    readme_text = readme_file.read_text(encoding="utf-8-sig") if readme_file.is_file() else ""
+
+    folders = sorted((p for p in skills_dir.iterdir() if p.is_dir()), key=lambda p: p.name)
+    if only_skill:
+        folders = [p for p in folders if p.name == only_skill]
+        if not folders:
+            raise FileNotFoundError(f"No skill folder named '{only_skill}' under {skills_dir}.")
+
+    findings = []
+    for folder in folders:
+        findings.extend(check_skill(folder, index_text, readme_text))
+    return {
+        "checked": len(folders),
+        "errors": sum(1 for f in findings if f["level"] == "error"),
+        "warnings": sum(1 for f in findings if f["level"] == "warning"),
+        "findings": findings,
+    }
+
+
+def format_text(result: dict) -> str:
+    """Summary first, then up to MAX_TEXT_LINES findings."""
+    lines = [f"Checked {result['checked']} skills: {result['errors']} errors, {result['warnings']} warnings."]
+    for finding in result["findings"][:MAX_TEXT_LINES]:
+        lines.append(f"{finding['level'].upper():<8} {finding['skill']:<24} {finding['check']:<20} {finding['message']}")
+    hidden = len(result["findings"]) - MAX_TEXT_LINES
+    if hidden > 0:
+        lines.append(f"... {hidden} more. Use --json to see all.")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Parse arguments, run the checks, print the result and return the exit code."""
+    parser = argparse.ArgumentParser(description="Check SkillsAndMore skills against the skill-authoring rules.")
+    parser.add_argument("--path", default=".", help="Repo root that holds the skills folder. Default: current folder.")
+    parser.add_argument("--skill", help="Check only this skill folder.")
+    parser.add_argument("--json", action="store_true", help="Print the full result as JSON.")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s", stream=sys.stderr)
+
+    try:
+        result = check_library(Path(args.path), args.skill)
+    except (OSError, UnicodeDecodeError) as error:
+        log.error("%s", error)
+        return 2
+
+    print(json.dumps(result, indent=2) if args.json else format_text(result))
+    return 1 if result["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

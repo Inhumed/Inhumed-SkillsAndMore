@@ -36,7 +36,7 @@ ax.spines["left"].set_visible(False)
 ax.set_ylim(bottom=0)
 ax.set_title("VPN tickets doubled in November")
 fig.text(0.01, 0.01, "Source: fake example data, Jun to Nov 2026", color="#666666", fontsize=8)
-fig.savefig("VPNTickets_<Shorthand>_Chart_20261220_170000.png", dpi=200, bbox_inches="tight")
+fig.savefig("VPNTickets-<Shorthand>-Chart-20261220_170000.png", dpi=200, bbox_inches="tight")
 ```
 
 ## openpyxl native chart
@@ -60,7 +60,7 @@ chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=7))
 chart.series[0].graphicalProperties.solidFill = "257DE0"
 ws.add_chart(chart, "D2")
 ws["D18"] = "Source: fake example data, Jun to Nov 2026"
-wb.save("VPNTickets_<Shorthand>_Report_20261220_170000.xlsx")
+wb.save("VPNTickets-<Shorthand>-Report-20261220_170000.xlsx")
 ```
 
 ## Mermaid with status colors
@@ -78,6 +78,6 @@ flowchart LR
 Here the red box flags the step where tickets stall; say so in the sentence under the diagram, too.
 
 ## Rules
-- File names follow the log pattern: `<Subject>_<Project>_<Type>_yyyyMMdd_HHmmss.png`, such as `VPNTickets_<Shorthand>_Chart_20261220_170000.png`. PascalCase parts, underscores, local 24-hour time.
+- File names follow the log pattern: `<Subject>-<Project>-<Type>-yyyyMMdd_HHmmss.png`, such as `VPNTickets-<Shorthand>-Chart-20261220_170000.png`. PascalCase parts, hyphens between them, an underscore only between date and time.
 - Charts and their Markdown table come from the same counts.
 - ⚠ Open a PNG or workbook once before sharing; the model can't see the render.

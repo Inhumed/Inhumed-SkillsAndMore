@@ -12,5 +12,5 @@ Read when the report also needs an Excel copy. Build it with Python `openpyxl` (
 ## Rules
 - Same numbers as the Markdown report: build both from the same counts.
 - Status, severity and owner columns use data validation lists, so values stay consistent when people edit.
-- File name follows the log pattern: `<Subject>_yyyyMMdd_HHmmss_<Type>.xlsx`, such as `VPNTickets_20261221_081300_DebtRegister.xlsx`. PascalCase parts, underscores, local 24-hour time. The Markdown copy uses the same name with `.md`.
+- File name follows the log pattern: `<Subject>_<Project>_<Type>_yyyyMMdd_HHmmss.xlsx`, such as `VPNTickets_<Shorthand>_DebtRegister_20261221_081300.xlsx`. PascalCase parts, underscores, local 24-hour time. The Markdown copy uses the same name with `.md`.
 - ⚠ Open the file once to check it before sharing; the model can't see how Excel renders it.

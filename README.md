@@ -4,7 +4,7 @@ Portable governance and working skills, written in plain Markdown so they work i
 
 ## Layout
 
-Start with `skills/skill-index/SKILL.md`: it lists every skill and when to load it. `governance` and `phi-safety` are always on.
+Assistants start with `AGENTS.md`, which tells them to read `skills/skill-index/SKILL.md` first: it lists every skill and when to load it. `governance` and `phi-safety` are always on. `CLAUDE.md` and `.github/copilot-instructions.md` only point to `AGENTS.md`.
 
 Every skill folder also has a `tests.md`: the prompts that prove the skill works, and their results. It is for people; the model doesn't need to load it.
 
@@ -29,10 +29,12 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `tools.md` — Excel (openpyxl), PNG (matplotlib) and Mermaid, with house-style snippets.
   - `palette.md` — series, status and neutral colors for light and dark mode.
 - `skills/technical-debt/` — read-only sweep for technical debt, sorted, scored and ranked into a register. Load when looking for debt or cleanup candidates.
-  - `SKILL.md` — 8 steps, scoring (interest, effort, risk, cause, owner) and 8 rules.
+  - `SKILL.md` — 8 steps, scoring (interest, effort, risk, cause, owner) and 7 rules.
   - `categories.md` — the 7 categories with checks, including JSM exports.
   - `paydown.md` — how to pay debt down: steady allowance, quick wins, phased changes.
-- `skills/devils-advocate-review/SKILL.md` — stress-test a finished answer, script, design or plan. Load before relying on or sharing work.
+- `skills/devils-advocate-review/` — stress-test a finished answer, script, design or plan. Load before relying on or sharing work.
+  - `SKILL.md` — six angles, ranked weak spots and a verdict.
+  - `lenses.md` — 14 optional lenses for work the six angles don't fit.
 - `skills/decision-records/` — numbered records of non-obvious choices.
   - `SKILL.md` — when, where, naming and rules.
   - `template.md` — copy into a project's `docs/decisions/`.
@@ -47,7 +49,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `pyproject.toml` — ruff linter settings (ruff 0.17.7 or later).
 - `skills/logging-standards/` — where logs go, file names, line format, audit lines, retention and exit codes. Load for any script, installer or job that writes a log.
   - `SKILL.md` — the 8 rules, shared module and self-check.
-  - `exit-codes.md` — Deployment wrapper and pass-through exit codes for BMC packages.
+  - `exit-codes.md` — deployment wrapper and pass-through exit codes for BMC packages.
   - `folders.md` — the `C:\Install` layout for BMC packages (Applications, Dependencies, Tools, Configurations, Fixes, Provisioning, plus Logs).
 - `skills/project-docs/` — READMEs, run steps, BMC deployment sections and change notes. Load when starting or handing over a project, or packaging for BMC.
   - `SKILL.md` — the 8 rules, example and self-check.
@@ -66,6 +68,14 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `scripts.md` — when a skill should bundle a script, and the contract its PowerShell and Python versions share.
   - `template-script.ps1` / `template_script.py` (+ their tests) — matching starting skeletons for a skill's script.
   - `scripts/Test-Skill.ps1` / `scripts/check_skill.py` — skill checker: name, description, word budget, tests.md, index and README lines, real-looking SSNs. Run before opening a PR.
+
+## Starter prompt
+
+For chat tools that can't read this repo, such as Copilot Chat: upload `AGENTS.md`, `skills/skill-index/SKILL.md`, `skills/governance/SKILL.md`, `skills/phi-safety/SKILL.md` and the skills the task needs. Then send this first:
+
+```
+Follow AGENTS.md for the SkillsAndMore skills I uploaded. Name the active skills in your first reply.
+```
 
 ## Check the skills
 

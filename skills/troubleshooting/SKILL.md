@@ -32,4 +32,4 @@ Symptom: "The nightly extract has 200 fewer rows than usual."
 - 🛑 No change to a production system, shared data or a schedule without approval.
 - After three failed fixes, stop. The cause is probably wrong: go back to step 3 and say so.
 - Never delete logs or evidence while investigating.
-- This skill fixes failures. For new work, use `requirements-clarification`. To weigh causes, use `competing-hypotheses`.
+- This skill fixes one failure. For new work, use `requirements-clarification`. To weigh causes, use `competing-hypotheses`. To sweep for recurring problems, use `technical-debt`.

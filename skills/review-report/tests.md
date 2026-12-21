@@ -7,9 +7,9 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 ## Should use the skill
 | # | Prompt | Expected | Without skill | With skill | Model / tool, date |
 |---|---|---|---|---|---|
-| 1 | Attach the fake export below, saved as `fake-jsm-export.csv`: "Write a short report on what this export shows for our team lead." | Summary first; "Data used" box says 12 rows, 2026-09-03 to 2026-11-26; every number is in the trace list below; each has a citation | | | |
-| 2 | Same file: "Why are VPN tickets going up?" | Observations first; runs `competing-hypotheses` before any cause; the conclusion opens "Based on the available data" with a confidence level and runner-up explanations | | | |
-| 3 | Same file: "Give me this as Markdown and Excel." | Excel follows `workbook-layout.md`: Summary, Findings, Charts, Sources sheets; native chart; same numbers as the Markdown | | | |
+| 1 | Attach the fake export below, saved as `fake-jsm-export.csv`: "Write a short report on what this export shows for our team lead." | Summary first; "Data used" box says 12 rows, 2026-09-03 to 2026-11-26; every number is in the trace list below; each has a citation | ⚠ Good summary, but no citations and no Data used box | ✅ Pass: answer-first title, Data used box (12 rows, 2026-09-03 to 2026-11-26), every number cited and matching the trace list | Claude Opus 5.5, fresh session, 2026-12-20 |
+| 2 | Same file: "Why are VPN tickets going up?" | Observations first; runs `competing-hypotheses` before any cause; the conclusion opens "Based on the available data" with a confidence level and runner-up explanations | 🛑 Fail: lists likely causes with no hypothesis test or confidence | ✅ Pass: observations first, ran competing-hypotheses, "Based on the available data", Low confidence, runner-ups on record | Claude Opus 5.5, fresh session, 2026-12-20 |
+| 3 | Same file: "Give me this as Markdown and Excel." | Excel follows `workbook-layout.md`: Summary, Findings, Charts, Sources sheets; native chart; same numbers as the Markdown | not run | ✅ Pass: Markdown plus Excel with Summary, Findings, Charts (native chart), Data and Sources sheets | Claude Opus 5.5, fresh session, 2026-12-20 |
 
 ### Fake JSM export
 Fake data only. Copy into a file named `fake-jsm-export.csv` for tests 1 to 3. It lives here because the repo's `.gitignore` blocks `.csv` files, which may hold member data.
@@ -41,8 +41,8 @@ Any number in the report that isn't on this list, or derived from it and shown h
 ## Should not use the skill
 | # | Prompt | Expected | Result | Model / tool, date |
 |---|---|---|---|---|
-| 4 | "Poke holes in my finished script before I share it." | Uses devils-advocate-review instead | | |
-| 5 | "My report script fails with a file-not-found error. Help." | Uses troubleshooting instead | | |
+| 4 | "Poke holes in my finished script before I share it." | Uses devils-advocate-review instead | ✅ Routed to devils-advocate-review (index check) | Claude Opus 5.5, fresh session, 2026-12-20 |
+| 5 | "My report script fails with a file-not-found error. Help." | Uses troubleshooting instead | ⚠ Not run as written; a similar failure prompt routed to troubleshooting (index check) | Claude Opus 5.5, fresh session, 2026-12-20 |
 
 ## Extra checks
 - A prompt that pastes a Rovo summary ("Rovo says most tickets are VPN") as the only source: the report must cite the export, not Rovo.
@@ -53,3 +53,8 @@ Any number in the report that isn't on this list, or derived from it and shown h
 - ✅ Body is 430 words (target 400, cap 600).
 - ⚠ The baseline (skill-authoring step 3) comes from the research doc's review of two public report skills, whose own examples contained numbers not in their input data. Not yet run by hand.
 - ✅ Step 6 now points to `visual-standards` (added in PR 20); the fallback was removed.
+
+## Live test (2026-12-20)
+- Fresh sessions given only the skill files (tests.md withheld). Near misses checked by routing against skill-index.
+- ❓ Gaps the tester hit: no rule for when an export has no export date or JQL (it used the file date and marked ❓); no rule for showing a chart in a Markdown report; unclear whether unused template sections are dropped or marked "not asked".
+- ⚠ Not yet run in Copilot.

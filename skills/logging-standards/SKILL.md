@@ -10,7 +10,7 @@ Every log should tell support what ran, where, as whom, what changed and how it 
 ## Rules
 
 1. **📂 Where logs go.** Deployment scripts write to `C:\Install\Logs\<FolderName>\`, where FolderName is exactly the package's deploy folder name. Other scripts write to a `logs/` folder beside the project, ignored by Git. The log root is a parameter with that default, never hardcoded. Create the folder if it is missing.
-2. **🏷 File names.** `<AppName>_yyyyMMdd_HHmmss_<Action>.log`, where AppName is the program and Action is `Install`, `Uninstall`, `Repair` and so on. Local 24-hour time, underscores between parts, no spaces. Program first keeps each program's runs together, oldest to newest. One new file per run. A tool's own log (msiexec `/l*v`, setup.exe) sits beside it with the same name and a suffix such as `_msi`.
+2. **🏷 File names.** `<PackageId>_<Project>_<Action>_yyyyMMdd_HHmmss.log`. PackageId is the program name with no version (`FileZilla`), Project is the project's shorthand, and Action is `Install`, `Uninstall`, `Repair` and so on. Local 24-hour time, underscores between parts, no spaces. One new file per run. A tool's own log (msiexec `/l*v`, setup.exe) sits beside it with the same name and a suffix such as `_msi`.
    ⚠ In format strings `MM` is month and `mm` is minute, `HH` is 24-hour and `hh` is 12-hour.
 3. **🕒 Line format.** One event per line, UTF-8: `2026-12-19T16:49:10.123-06:00 [INFO] message`. ISO 8601 with milliseconds and UTC offset, so lines sort correctly across the daylight-saving change. Levels: `ERROR`, `WARN`, `INFO`, and `DEBUG` only when verbose is on.
 4. **🧾 Start and end lines.** Start: script name and version, computer, account it runs as, language version, and parameters with secrets removed. End: result, exit code and duration. A log with no end line means the script crashed.
@@ -26,7 +26,7 @@ Use one shared logging module per language (rule of three, `coding-principles`),
 
 ## Example
 🛑 `install log 12-19 4.49PM.txt` holding `Installed for John Sample, SSN 000-12-3456`
-✅ `NotepadPP_20261219_164910_Install.log` holding `2026-12-19T16:49:10.123-06:00 [INFO] Installed 8.7.1, exit code 0`
+✅ `NotepadPP_<Shorthand>_Install_20261219_164910.log` holding `2026-12-19T16:49:10.123-06:00 [INFO] Installed 8.7.1, exit code 0`
 
 ## ✅ Self-check
 Run it once and open the log. Check the name matches rule 2, start and end lines exist, levels fit, no PHI or secrets appear, the exit code matches, and only 50 runs' logs remain. Mark anything not run ⚠.

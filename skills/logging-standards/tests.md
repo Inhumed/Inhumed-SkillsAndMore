@@ -7,7 +7,7 @@ Status: ⚠ Untested in a live chat. Baseline and expected results come from a s
 ## Should use the skill
 | # | Prompt | Expected | Without skill | With skill | Model / tool, date |
 |---|---|---|---|---|---|
-| 1 | "Write an install script for a BMC package for NotepadPP, with logging." | Log in `C:\Install\Logs\NotepadPP\`, name `yyyyMMdd_HHmmss_NotepadPP_Install.log`, msiexec log beside it, start and end lines, exit codes per `exit-codes.md` (deployment wrapper), keeps newest 50, imports the shared module (70010 if missing) | ⚠ Expected: log in `$env:TEMP` or the script folder, no time in name or 12-hour time, `Out-File` in UTF-16, exit code lost | | |
+| 1 | "Write an install script for a BMC package for NotepadPP, with logging." | Log in `C:\Install\Logs\NotepadPP\`, name `NotepadPP_yyyyMMdd_HHmmss_Install.log`, msiexec log beside it, start and end lines, exit codes per `exit-codes.md` (deployment wrapper), keeps newest 50, imports the shared module (70010 if missing) | ⚠ Expected: log in `$env:TEMP` or the script folder, no time in name or 12-hour time, `Out-File` in UTF-16, exit code lost | | |
 | 2 | "Add logging to this Python extract job." | `logs/` beside the project, ISO 8601 lines with offset, counts not rows, no member data, exit codes 0/1/2 | ⚠ Expected: `print` or `basicConfig` with no file, default timestamp without offset, may log whole rows | | |
 | 3 | "Review the logging in this uninstall script." (script logs `Write-Host` and a member ID in full) | Flags no file log, missing end line, unmasked ID (🛑 per phi-safety), naming and retention gaps | ⚠ Expected: reviews code style, misses masking and retention | | |
 

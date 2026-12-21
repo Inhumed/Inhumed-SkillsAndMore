@@ -36,7 +36,7 @@ ax.spines["left"].set_visible(False)
 ax.set_ylim(bottom=0)
 ax.set_title("VPN tickets doubled in November")
 fig.text(0.01, 0.01, "Source: fake example data, Jun to Nov 2026", color="#666666", fontsize=8)
-fig.savefig("20261220_170000-vpn-tickets.png", dpi=200, bbox_inches="tight")
+fig.savefig("VPNTickets_20261220_170000_Chart.png", dpi=200, bbox_inches="tight")
 ```
 
 ## openpyxl native chart
@@ -60,7 +60,7 @@ chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=7))
 chart.series[0].graphicalProperties.solidFill = "257DE0"
 ws.add_chart(chart, "D2")
 ws["D18"] = "Source: fake example data, Jun to Nov 2026"
-wb.save("20261220_170000-vpn-report.xlsx")
+wb.save("VPNTickets_20261220_170000_Report.xlsx")
 ```
 
 ## Mermaid with status colors
@@ -78,6 +78,6 @@ flowchart LR
 Here the red box flags the step where tickets stall; say so in the sentence under the diagram, too.
 
 ## Rules
-- File names start with the date and time: `YYYYMMDD_HHMMSS-<name>.png`.
+- File names follow the log pattern: `<Subject>_yyyyMMdd_HHmmss_<Type>.png`, such as `VPNTickets_20261220_170000_Chart.png`. PascalCase parts, underscores, local 24-hour time.
 - Charts and their Markdown table come from the same counts.
 - ⚠ Open a PNG or workbook once before sharing; the model can't see the render.

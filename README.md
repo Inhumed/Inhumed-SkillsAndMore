@@ -59,6 +59,10 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `remotes.md` — creating a share remote, GitHub and share practices. Read when setting up a remote or merging.
   - `gitignore.template` / `gitattributes.template` — copy into a repo as `.gitignore` / `.gitattributes`.
   - `pull_request_template.md` — GitHub PR template, doubles as the merge checklist for share repos.
+- `skills/deliver-code/` — hand back a code change as a hash-checked patch, whole file or apply script, only where the assistant can't write files or run Git (work Copilot).
+  - `SKILL.md` — 8 rules, method table, hand-over order.
+  - `methods.md` — hash check, patch, whole file and apply-script steps, rollback, failed checks.
+  - `profile-template.md` — blank project profile (repository, backup, tests, file names); copy as `ProjectNameGoesHere.md`.
 - `skills/memory-curation/` — review saved assistant memories and draft a shorter replacement set. Load when memory is full, stale or being re-seeded.
   - `SKILL.md` — tests T0-T6, dispositions, output and stop rule.
 - `skills/skill-authoring/` — how to write, revise or review a skill. Load when creating or fixing a skill.

@@ -39,3 +39,4 @@ Request: "Move the monthly commission report from the Excel macro to Python."
 ## Guardrails
 - Don't plan trivial work. For 3 steps or fewer in one file, with no data change, just do it.
 - Plans use fake or masked data only, per `phi-safety`.
+- Fixes found by `technical-debt` or `review-report` are planned here.

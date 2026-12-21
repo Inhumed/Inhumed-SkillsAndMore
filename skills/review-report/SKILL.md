@@ -31,6 +31,5 @@ Question: "Why are VPN tickets up?"
 
 ## Guardrails
 - 🛑 Never invent, round away or "estimate" a number that isn't in a cited source. Mark it ❓ instead.
-- 🛑 No conclusion without `competing-hypotheses`, and none stated as certain.
 - Name systems and roles, never blame a person.
 - This skill reports. Fixes go to `implementation-planning`.

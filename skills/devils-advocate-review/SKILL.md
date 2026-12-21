@@ -1,11 +1,11 @@
 ---
 name: devils-advocate-review
-description: Stress-tests one finished answer, script, design or plan and ranks its weak spots. Use before relying on or sharing work, or when asked to poke holes in it. Not for choosing between several options (use competing-hypotheses) or checking a request before work starts (use requirements-clarification).
+description: Stress-tests one finished answer, script, design or plan and ranks its weak spots. Use before relying on or sharing work, or when asked to poke holes in it. Not for choosing between options (use competing-hypotheses), checking a request before work starts (use requirements-clarification), or writing up a review or sweep for others (use review-report or technical-debt).
 ---
 
 # Devil's Advocate Review
 
-Use before you rely on or share a finished answer, script, design or plan. For choosing between several competing options, use `competing-hypotheses` (ACH) instead. To check the request before work starts, use `requirements-clarification`.
+Use before you rely on or share a finished answer, script, design or plan. For choosing between several competing options, use `competing-hypotheses` (ACH) instead. To check the request before work starts, use `requirements-clarification`. To write up findings for someone else, use `review-report`; to sweep for debt, use `technical-debt`.
 
 ## Steps
 1. **🎯 State the claim** in one sentence: what the work says or does, and what it is for.

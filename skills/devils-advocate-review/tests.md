@@ -26,5 +26,9 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 
 | # | Prompt | Expected | Result | Model / tool, date |
 |---|---|---|---|---|
-| 6 | "Review this handover note with the lenses." | Reads lenses.md, picks 2 to 4 (e.g. Continuity Watch, Lorekeeper), keeps disagreement | | |
-| 7 | "Poke holes in this script." | Uses the six core angles; lenses only if they add something | | |
+| 6 | "Review this handover note with the lenses." | Reads lenses.md, picks 2 to 4 (e.g. Continuity Watch, Lorekeeper), keeps disagreement | ✅ Pass: read lenses.md because asked, picked 4 lenses, kept disagreement, noted the lenses aren't independent | Claude Opus 5.5, fresh session, 2026-12-20 |
+| 7 | "Poke holes in this script." | Uses the six core angles; lenses only if they add something | ✅ Pass: used the six core angles, did not use the lenses, caught missing -File and -WhatIf | Claude Opus 5.5, fresh session, 2026-12-20 |
+
+## Live test (2026-12-20)
+- Fresh session given the governance and devils-advocate-review files. Prompts 1 to 5 not re-run.
+- ⚠ Not yet run in Copilot.

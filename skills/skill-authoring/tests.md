@@ -36,3 +36,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 - Step 8 says "the repo owner" instead of a person's name. `scripts.md` exit codes point to `logging-standards` rule 8, and dry-run wording matches the language skills (decision 0007).
 - ✅ Python checker: 0 errors, 5 word-budget warnings. Parity tests pass with pwsh 7.4.6 present (15 passed). ❓ ruff 0.17.7 flags 3 findings in the test files that were already there before this change.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Checker in a sandbox (2026-12-21)
+- Step 8 now names `check_skill.py` first: a Copilot sandbox had the `.ps1` files but no PowerShell, so it reported `Test-Skill.ps1` as missing.
+- ⚠ Not re-run in a live chat.

@@ -25,3 +25,8 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 - Rule 6 no longer names an unbuilt `Write-Log`; it points to `logging-standards` for logs and exit codes. `template.ps1` now exits 0, 1 or 2.
 - ✅ `template.Tests.ps1` passes 5/5 on pwsh 7.4.6 with Pester 5.9.1 in the cloud; manual runs return 0 (copied), 1 (a copy failed), 2 (missing source) and 0 (`-WhatIf`). ⚠ Not yet run on Windows PowerShell 5.1.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Two 5.1 notes from a project review (2026-12-21)
+- Rule 7 gains the generic-collection rule and rule 8 the Pester 3.4 note. Both are real Windows PowerShell 5.1 failures that a project review found, which no skill covered.
+- ✅ Checker: 0 errors.
+- ⚠ Prompts above not yet re-run with the change in a live chat.

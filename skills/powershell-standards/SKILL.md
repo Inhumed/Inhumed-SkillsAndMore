@@ -42,12 +42,14 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - 🛑 No 7-only syntax: ternary `? :`, `??`, `??=`, `&&` / `||`, `ForEach-Object -Parallel`.
 - Built-in cmdlets and .NET Framework features only.
 - Save as UTF-8 with BOM when a file holds non-English characters.
+- Never wrap a generic collection such as `List[object]` in `@()`; use `.ToArray()` or `foreach`. `@()` stays right for command and pipeline results.
 
 ## 8. 🧪 Testing (Pester 5)
 - Every function has tests in `tests/`, covering normal input, bad input and failure paths.
 - Mock every external system. Never touch real servers, shares or data. Use Pester's `TestDrive:` for any path.
 - Mocks can't see provider parameters such as `Get-ChildItem -File`; filter with `Where-Object` in code you plan to mock.
 - One-off scripts need smoke tests; reusable modules need full coverage.
+- Windows ships Pester 3.4, which can't run Pester 5 files. Install Pester 5 (`-SkipPublisherCheck`) before running them.
 
 ## 💬 Comments
 - Help block (`.SYNOPSIS`, `.PARAMETER`, `.EXAMPLE`) on every script and function.

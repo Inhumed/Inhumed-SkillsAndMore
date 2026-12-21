@@ -27,7 +27,7 @@ Every skill must work when pasted into any chat, including Copilot. Write for th
    - Fake data only (see `phi-safety`).
 6. **✅ Test with it.** Run the same three prompts with the skill, plus two near misses that share words but shouldn't use it. Record prompts and results in the skill's `tests.md`. The skill stays ⚠ until it passes in a live chat. Test in Copilot when you can.
 7. **😈 Review.** Run `devils-advocate-review` on the draft. Fix every 🛑.
-8. **📝 Register.** Run `scripts/Test-Skill.ps1` or `scripts/check_skill.py` if you can, or check step 4 by hand. Add one line to `skill-index` and the README. Commit on a branch and open a pull request per `git-standards`. 🛑 The repo owner approves before merge.
+8. **📝 Register.** Run `scripts/check_skill.py`, or `scripts/Test-Skill.ps1` where PowerShell is installed, or check step 4 by hand. A sandbox without PowerShell, such as Copilot's, uses the Python one. Add one line to `skill-index` and the README. Commit on a branch and open a pull request per `git-standards`. 🛑 The repo owner approves before merge.
 
 **Revising a skill:** run steps 3 and 5 to 8 against the change, and update `tests.md`.
 

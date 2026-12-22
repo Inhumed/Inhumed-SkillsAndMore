@@ -25,3 +25,7 @@ Status: ⚠ Untested in a live chat. `template.py` passes ruff 0.17.7 and its 9 
 - Rule 5 points to `logging-standards` for exit codes and log format instead of restating them. Template docstring uses the same wording.
 - ✅ ruff 0.17.7 check and format pass; 9 pytest tests pass (Python 3 in the cloud).
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Readable code (2026-12-22)
+- Comments now follow `coding-principles`. Ruff also checks for functions with too many branches (`C901`) and commented-out code (`ERA`).
+- ✅ With ruff 0.17.7, both templates pass check and format, and the 9 pytest tests pass (Python 3 in the cloud).

@@ -1,11 +1,19 @@
 ---
 name: coding-principles
-description: Sets language-neutral rules for when to reuse code and when to keep it separate, built on the rule of three. Use when writing or changing code in any language, alongside that language's skill. Not for language-specific style, which the language skill covers.
+description: Sets language-neutral rules for code that people can read (names, structure, comments) and for when to reuse code or keep it separate. Use when writing, changing or reviewing code in any language, alongside that language's skill. Not for language-specific style, which the language skill covers.
 ---
 
 # Coding Principles
 
-These apply in any language. Each language skill says *how* to share code in that language: `powershell-standards` or `python-standards`.
+These apply in any language. Each language skill says *how* to do it in that language: `powershell-standards` or `python-standards`.
+
+## 👓 Readable by people
+Write for a teammate who has never seen this code and must fix it without the author or an AI.
+1. **🏷 Names say what things are.** Use full words, plus the unit or state where it matters: `$timeoutSeconds`, `$expiredLogs`, `is_active`. Only abbreviations the reader already uses (ID, URL, CSV).
+2. **📖 The main flow reads like a summary.** A reader learns the steps from the function names alone. Give a step its own function when it has its own name; don't split out a trivial line.
+3. **📏 Lines stay short.** 120 characters at most. Break a long expression into named steps.
+4. **💬 Comments say why.** Give the reason, limit or workaround the code can't show. Add a plain-words line above anything hard to read at a glance, such as a regex. Update the comment with the code. 🛑 Never invent a reason: if you don't know it, say so in the handover.
+5. **✂ Edits stay small.** In existing code, match its style and change only what was asked. List anything else worth fixing in the handover.
 
 ## ♻ Reuse
 1. **🔍 Look first.** Before writing new code, check existing shared modules and functions for something that already does the job.
@@ -15,7 +23,10 @@ These apply in any language. Each language skill says *how* to share code in tha
 5. **🪶 Lighter options first.** Before building a shared module, try a parameter, a config setting or a small helper in the same script.
 6. **📝 Record it.** Moving code into a shared module gets a short decision record (see `decision-records`).
 
-## Example
+## Examples
+🛑 `$x = $s -match '^INC\d{7}$'  # check s`
+✅ `# INC, then exactly 7 digits` above `$isValidTicketId = $ticketId -match '^INC\d{7}$'`
+
 🛑 Pasting the same date-formatting block into a third report script.
 ✅ On the third copy, moving it into one tested `Format-ReportDate` function in the team's shared module, and noting it in a decision record.
 

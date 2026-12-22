@@ -30,3 +30,8 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 - Rule 7 gains the generic-collection rule and rule 8 the Pester 3.4 note. Both are real Windows PowerShell 5.1 failures that a project review found, which no skill covered.
 - ✅ Checker: 0 errors.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Readable code (2026-12-22)
+- Full parameter names, splatting instead of backticks, and a pointer to `coding-principles` for inline comments. The linter now warns on lines over 120 characters.
+- ✅ Settings load in PSScriptAnalyzer 1.23.0 on pwsh 7.4.6, and both templates have no long lines. ⚠ Not run on Windows PowerShell 5.1.
+- In the `coding-principles` test, backtick line breaks appeared in 2 of 2 runs with the draft and 0 of 2 with this change.

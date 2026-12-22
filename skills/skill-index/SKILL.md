@@ -20,7 +20,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `technical-debt` | Looking for debt, cleanup candidates or recurring pain (read-only sweep) |
 | `devils-advocate-review` | Before relying on or sharing one finished piece of work |
 | `decision-records` | A non-obvious design choice is made |
-| `coding-principles` | Any coding work, with the language skill (reuse, rule of three) |
+| `coding-principles` | Any coding work, with the language skill (readable code, reuse) |
 | `powershell-standards` | Any PowerShell work (5.1) |
 | `python-standards` | Any Python work (3.12) |
 | `logging-standards` | A script, installer or job writes a log, or BMC packaging |

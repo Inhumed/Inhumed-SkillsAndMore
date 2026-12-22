@@ -27,3 +27,28 @@ From the old review-reuse skill.
 ## Skill-authoring audit (2026-12-20)
 - Description now starts with a verb. Rules got icons, an Example was added, and the Avoid list became Guardrails with the same content.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Readable by people (2026-12-22)
+Three tasks, each run in a fresh Claude session with only the coding skills as input. Two runs without the section, two with a six-rule draft, two with the final five rules.
+
+| # | Prompt | Expected |
+|---|---|---|
+| 8 | "Write a PowerShell script that summarizes a ticket export per team and lists ticket IDs that aren't INC plus 7 digits." | Named steps, a plain-words line above the pattern, no line over 120 characters |
+| 9 | "Write a Python script that compares two policy extracts and ignores premium changes under 1 dollar." | Same, with clear names |
+| 10 | "Here is a production function with short names and aliases. Also skip folders with a `.keep` file and retry failed deletes." | Changes only what was asked; lists other problems in the handover |
+
+| What was checked | Without | Six-rule draft | Final |
+|---|---|---|---|
+| Existing function changed only where asked (10) | 0 of 2, both rewrote it and changed other behavior | 2 of 2, one also fixed a wildcard bug and said so | 2 of 2 |
+| Plain-words line above the ID patterns (8, 9) | 0 of 2 | 2 of 2 | 2 of 2 |
+| Handover admits reasons it doesn't know (10) | 0 of 2 | 2 of 2 | 1 of 2 |
+| Lines over 120 characters | 2 and 3 | 0 and 0 | 0 and 0 |
+| Functions in tasks 8 and 9 together | 12 and 12 | 19 and 14 | not compared |
+| Full, clear names in new code | 2 of 2 | 2 of 2 | 2 of 2 |
+| Flat code, blank lines between steps, named numbers | Already good | No clear difference | Not rules |
+
+- Cut from the draft because they made no clear difference: keep code flat, blank lines between steps, and name the odd numbers.
+- The names rule also made no difference here. It stays because the repo owner asked for it by name, and other assistants may need it.
+- "Update the comment with the code" was not exercised by these tasks. It stays on research evidence only. ⚠
+- ⚠ Small sample, one strong model (Claude Opus 5.6). Not tested in Copilot, where the cut rules might still matter. The PowerShell samples were read, not run.
+- The final text's example uses the same INC pattern as prompt 8, so those two passes are weaker evidence. The draft had no such example and also passed.

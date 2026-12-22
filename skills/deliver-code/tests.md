@@ -34,3 +34,6 @@ Status: ⚠ Untested in a live chat. Rebuilt from the repo owner's earlier Copil
 - ✅ Apply script keeps preview-by-default with `-Execute`, an exception to decision 0007 (decision 0009, Accepted by the repo owner).
 - ✅ Scope guard: skipped wherever the assistant can edit files or run Git, so it only fires in work Copilot.
 - ✅ Work Copilot can't run Git and there's no GitHub at work, only local Git: every Git step is a command for the user, no push or PR steps, and patches stay ⚠ until the user's `git apply --check` passes.
+
+## Run markers (2026-12-22)
+- Output item 3 and the profile template now label windows per `run-markers`. ⚠ Not re-run in a live chat.

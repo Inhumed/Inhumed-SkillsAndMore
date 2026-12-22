@@ -26,6 +26,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `logging-standards` | A script, installer or job writes a log, or BMC packaging |
 | `project-docs` | Starting or handing over a project, BMC packaging, or missing or stale docs |
 | `git-standards` | Any Git work |
+| `run-markers` | A reply shows code to run, paste or save, or sample output |
 | `deliver-code` | Only when you can't write files or run Git (work Copilot): hand back a patch, whole file or apply script. Skip if you have direct access |
 | `memory-curation` | Cleaning up or re-seeding an assistant's saved memories |
 | `skill-authoring` | Creating, fixing or reviewing a skill |

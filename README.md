@@ -59,6 +59,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `remotes.md` — creating a share remote, GitHub and share practices. Read when setting up a remote or merging.
   - `gitignore.template` / `gitattributes.template` — copy into a repo as `.gitignore` / `.gitattributes`.
   - `pull_request_template.md` — GitHub PR template, doubles as the merge checklist for share repos.
+- `skills/run-markers/SKILL.md` — a colored label above every code window: normal, elevated or SYSTEM window, paste in an app, save as a file, or don't run. Load when a reply shows code to run, paste or save.
 - `skills/deliver-code/` — hand back a code change as a hash-checked patch, whole file or apply script, only where the assistant can't write files or run Git (work Copilot).
   - `SKILL.md` — 8 rules, method table, hand-over order.
   - `methods.md` — hash check, patch, whole file and apply-script steps, rollback, failed checks.

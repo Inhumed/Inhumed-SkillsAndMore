@@ -11,7 +11,7 @@ Read when delivering a change to a project that has no profile yet, or when writ
 | Delivered files go | `<incoming folder>` | `D:\Transfer\Incoming` |
 | Set-aside copies | `<folder outside the repo>` | `D:\SampleApp-SetAside` |
 | Who commits | `<the user, or a named role>` | The user |
-| Elevation | Say in words: elevated window or normal window | |
+| Elevation | Say in words: elevated window or normal window, with the `run-markers` label | |
 | Dry-run exit code | `<code>`, or "none: ask" | 70024 |
 
 ## Base bytes

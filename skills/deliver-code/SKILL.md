@@ -29,7 +29,7 @@ Here the user applies every change, so each delivery must apply cleanly to the e
 ## Output
 1. One line: what changes, in which files, by which method.
 2. A table: delivered file and SHA-256 start; base file and SHA-256 start; result file and expected SHA-256 start.
-3. Whether an elevated window is needed, in words.
+3. Window needed (normal or elevated), labeled per `run-markers`.
 4. Steps in order: base hash check (stop if it differs), check, apply, review the diff, run the relevant tests, commit with a `git-standards` message. Each step prints a plain result line; the result hash decides success, not colour. If a test fails once, find the failing check, rerun it twice and report all three results.
 5. Rollback steps.
 6. Status: ⚠ not yet run on the user's machine.

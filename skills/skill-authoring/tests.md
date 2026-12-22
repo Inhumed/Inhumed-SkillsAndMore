@@ -40,3 +40,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 ## Checker in a sandbox (2026-12-21)
 - Step 8 now names `check_skill.py` first: a Copilot sandbox had the `.ps1` files but no PowerShell, so it reported `Test-Skill.ps1` as missing.
 - ⚠ Not re-run in a live chat.
+
+## Checker cleanup (2026-12-22)
+- `Test-Skill.ps1` and `check_skill.py` now follow the readable-code rules in `coding-principles`: the long check function is split into seven named checks, calls use named parameters, and no line is over 120 characters. What they report is unchanged. The two script templates had only long lines fixed.
+- ✅ Before and after give identical output on the test fixture, this library, and a throwaway library built to trigger every check, in both versions. All existing tests pass (pwsh 7.4.6 with Pester 5.9.1, Python 3 in the cloud). ⚠ Not run on Windows PowerShell 5.1.

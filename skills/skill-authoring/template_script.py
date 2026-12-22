@@ -3,7 +3,8 @@
 Follows the skill-script contract in scripts.md. Its twin is template-script.ps1:
 same parameters, result fields and exit codes.
 Exit codes: 0 = nothing flagged, 1 = something flagged, 2 = the script could not run.
-Read-only. If the real job changes files, add a --write flag; without it, only report what would change (python-standards).
+Read-only. If the real job changes files, add a --write flag;
+without it, only report what would change (python-standards).
 
 Usage:
     python measure_text_file.py --path docs --max-words 600 --json
@@ -46,7 +47,9 @@ def main(argv: list[str] | None = None) -> int:
     """Parse arguments, run the job, print the result and return the exit code."""
     parser = argparse.ArgumentParser(description="Count words in .md files and flag any over the limit.")
     parser.add_argument("--path", required=True, help="Folder of .md files to measure.")
-    parser.add_argument("--max-words", type=int, default=DEFAULT_MAX_WORDS, help="Flag files with more words than this.")
+    parser.add_argument(
+        "--max-words", type=int, default=DEFAULT_MAX_WORDS, help="Flag files with more words than this."
+    )
     parser.add_argument("--json", action="store_true", help="Print the result as JSON.")
     parser.add_argument("--verbose", action="store_true", help="Log progress to stderr.")
     args = parser.parse_args(argv)

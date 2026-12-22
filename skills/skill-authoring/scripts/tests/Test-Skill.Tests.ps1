@@ -51,7 +51,7 @@ Describe 'Test-SkillLibrary' {
             Copy-Item -Path $fixture -Destination $library -Recurse
             # Built at run time so no real-looking value is ever stored in the repo.
             $value = @('123', '45', '6789') -join '-'
-            $csv = Join-Path -Path (Join-Path -Path (Join-Path -Path $library -ChildPath 'skills') -ChildPath 'good-skill') -ChildPath 'data.csv'
+            $csv = Join-Path -Path $library -ChildPath 'skills/good-skill/data.csv'
             [System.IO.File]::WriteAllText($csv, "id`n$value`n000-12-3456`n")
 
             $findings = (Test-SkillLibrary -Path $library -Skill 'good-skill').findings

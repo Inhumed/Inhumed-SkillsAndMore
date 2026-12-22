@@ -64,62 +64,112 @@ def is_people_only(file: Path) -> bool:
     return any(PEOPLE_ONLY_NOTE in line.lower() for line in head)
 
 
-def check_skill(folder: Path, index_text: str, readme_text: str) -> list[dict]:
-    """Run every check on one skill folder and return its findings."""
-    skill = folder.name
-    findings = []
-    skill_file = folder / "SKILL.md"
-    if not skill_file.is_file():
-        return [new_finding(skill, "skill-file", "error", "SKILL.md is missing.")]
-
-    text = skill_file.read_text(encoding="utf-8-sig")
-    parsed = read_frontmatter(text)
-    if parsed is None:
-        return [new_finding(skill, "frontmatter", "error", "SKILL.md has no frontmatter between --- lines.")]
-    fields, body = parsed
-
-    name = fields.get("name", "")
+def check_name(skill: str, name: str) -> list[dict]:
+    """Check the frontmatter name is present, well formed and the same as the folder name."""
     if not name:
-        findings.append(new_finding(skill, "name", "error", "Frontmatter has no name."))
-    elif not NAME_PATTERN.match(name) or len(name) > NAME_MAX_CHARS:
-        findings.append(new_finding(skill, "name", "error", f"Name '{name}' must be lowercase letters, numbers and hyphens, up to {NAME_MAX_CHARS} characters."))
-    elif name != skill:
-        findings.append(new_finding(skill, "name-matches-folder", "error", f"Name '{name}' does not match folder '{skill}'. Tools skip the skill silently."))
+        return [new_finding(skill, "name", "error", "Frontmatter has no name.")]
 
-    description = fields.get("description", "")
+    if not NAME_PATTERN.match(name) or len(name) > NAME_MAX_CHARS:
+        message = f"Name '{name}' must be lowercase letters, numbers and hyphens, up to {NAME_MAX_CHARS} characters."
+        return [new_finding(skill, "name", "error", message)]
+
+    if name != skill:
+        message = f"Name '{name}' does not match folder '{skill}'. Tools skip the skill silently."
+        return [new_finding(skill, "name-matches-folder", "error", message)]
+    return []
+
+
+def check_description(skill: str, description: str) -> list[dict]:
+    """Check the frontmatter description is present and within the limit."""
     if not description:
-        findings.append(new_finding(skill, "description", "error", "Frontmatter has no description."))
-    elif len(description) > DESCRIPTION_MAX_CHARS:
-        findings.append(new_finding(skill, "description", "error", f"Description is {len(description)} characters; the limit is {DESCRIPTION_MAX_CHARS}."))
+        return [new_finding(skill, "description", "error", "Frontmatter has no description.")]
 
+    if len(description) > DESCRIPTION_MAX_CHARS:
+        message = f"Description is {len(description)} characters; the limit is {DESCRIPTION_MAX_CHARS}."
+        return [new_finding(skill, "description", "error", message)]
+    return []
+
+
+def check_word_budget(skill: str, body: str) -> list[dict]:
+    """Check the body against the word target (warning) and the cap (error)."""
     words = len(body.split())
     if words > BODY_MAX_WORDS:
-        findings.append(new_finding(skill, "word-budget", "error", f"Body is {words} words; the cap is {BODY_MAX_WORDS}."))
-    elif words > BODY_TARGET_WORDS:
-        findings.append(new_finding(skill, "word-budget", "warning", f"Body is {words} words; the target is {BODY_TARGET_WORDS}."))
+        return [new_finding(skill, "word-budget", "error", f"Body is {words} words; the cap is {BODY_MAX_WORDS}.")]
+    if words > BODY_TARGET_WORDS:
+        message = f"Body is {words} words; the target is {BODY_TARGET_WORDS}."
+        return [new_finding(skill, "word-budget", "warning", message)]
+    return []
 
-    if not (folder / "tests.md").is_file():
-        findings.append(new_finding(skill, "tests-file", "error", "tests.md is missing."))
 
+def check_tests_file(folder: Path) -> list[dict]:
+    """Check the skill has a tests.md."""
+    if (folder / "tests.md").is_file():
+        return []
+    return [new_finding(folder.name, "tests-file", "error", "tests.md is missing.")]
+
+
+def check_listed(skill: str, index_text: str, readme_text: str) -> list[dict]:
+    """Check the skill has a line in skill-index and in the README."""
+    findings = []
     if skill != "skill-index" and f"`{skill}`" not in index_text:
         findings.append(new_finding(skill, "index-line", "error", "No line for this skill in skill-index."))
     if f"skills/{skill}/" not in readme_text:
         findings.append(new_finding(skill, "readme-line", "error", "No line for this skill in the README."))
-
-    extras = [p for p in folder.iterdir() if p.is_file() and p.name not in NOT_MENTIONED_FILES]
-    for extra in sorted(extras, key=lambda p: p.name):
-        if extra.name not in text and not is_people_only(extra):
-            findings.append(new_finding(skill, "file-mentioned", "warning", f"{extra.name} is not mentioned in SKILL.md, so the model won't know when to read it."))
-
-    scanned = [p for p in folder.rglob("*") if p.is_file() and p.suffix in SCANNED_SUFFIXES]
-    for file in sorted(scanned, key=lambda p: p.relative_to(folder).as_posix()):
-        content = file.read_text(encoding="utf-8-sig", errors="replace")
-        for number, line in enumerate(content.splitlines(), start=1):
-            if SSN_PATTERN.search(line):
-                relative = file.relative_to(folder).as_posix()
-                # The value is never repeated (phi-safety): only where it is.
-                findings.append(new_finding(skill, "real-data", "error", f"Possible real SSN in {relative} line {number}."))
     return findings
+
+
+def check_extra_files_mentioned(folder: Path, skill_text: str) -> list[dict]:
+    """Check SKILL.md mentions every other file the model may need to read."""
+    extra_files = [file for file in folder.iterdir() if file.is_file() and file.name not in NOT_MENTIONED_FILES]
+
+    findings = []
+    for file in sorted(extra_files, key=lambda file: file.name):
+        if file.name in skill_text or is_people_only(file):
+            continue
+        message = f"{file.name} is not mentioned in SKILL.md, so the model won't know when to read it."
+        findings.append(new_finding(folder.name, "file-mentioned", "warning", message))
+    return findings
+
+
+def check_real_data(folder: Path) -> list[dict]:
+    """Look for real-looking SSNs in every text file, including subfolders."""
+    scanned_files = [file for file in folder.rglob("*") if file.is_file() and file.suffix in SCANNED_SUFFIXES]
+
+    findings = []
+    for file in sorted(scanned_files, key=lambda file: file.relative_to(folder).as_posix()):
+        relative_path = file.relative_to(folder).as_posix()
+        lines = file.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        for line_number, line in enumerate(lines, start=1):
+            if SSN_PATTERN.search(line):
+                # The value is never repeated (phi-safety): only where it is.
+                message = f"Possible real SSN in {relative_path} line {line_number}."
+                findings.append(new_finding(folder.name, "real-data", "error", message))
+    return findings
+
+
+def check_skill(folder: Path, index_text: str, readme_text: str) -> list[dict]:
+    """Run every check on one skill folder and return its findings."""
+    skill = folder.name
+    skill_file = folder / "SKILL.md"
+    if not skill_file.is_file():
+        return [new_finding(skill, "skill-file", "error", "SKILL.md is missing.")]
+
+    skill_text = skill_file.read_text(encoding="utf-8-sig")
+    parsed = read_frontmatter(skill_text)
+    if parsed is None:
+        return [new_finding(skill, "frontmatter", "error", "SKILL.md has no frontmatter between --- lines.")]
+    fields, body = parsed
+
+    # The PowerShell version runs the checks in the same order, so both list findings alike.
+    return [
+        *check_name(skill, fields.get("name", "")),
+        *check_description(skill, fields.get("description", "")),
+        *check_word_budget(skill, body),
+        *check_tests_file(folder),
+        *check_listed(skill, index_text, readme_text),
+        *check_extra_files_mentioned(folder, skill_text),
+        *check_real_data(folder),
+    ]
 
 
 def check_library(root: Path, only_skill: str | None = None) -> dict:
@@ -153,7 +203,8 @@ def format_text(result: dict) -> str:
     """Summary first, then up to MAX_TEXT_LINES findings."""
     lines = [f"Checked {result['checked']} skills: {result['errors']} errors, {result['warnings']} warnings."]
     for finding in result["findings"][:MAX_TEXT_LINES]:
-        lines.append(f"{finding['level'].upper():<8} {finding['skill']:<24} {finding['check']:<20} {finding['message']}")
+        columns = f"{finding['level'].upper():<8} {finding['skill']:<24} {finding['check']:<20}"
+        lines.append(f"{columns} {finding['message']}")
     hidden = len(result["findings"]) - MAX_TEXT_LINES
     if hidden > 0:
         lines.append(f"... {hidden} more. Use --json to see all.")

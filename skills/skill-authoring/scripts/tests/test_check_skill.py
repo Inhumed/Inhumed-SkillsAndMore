@@ -88,8 +88,9 @@ class ParityTests(unittest.TestCase):
     def test_powershell_and_python_give_the_same_json(self):
         for path in (FIXTURE, REPO_ROOT):
             with self.subTest(path=path.name):
+                script = str(SCRIPTS_DIR / "Test-Skill.ps1")
                 completed = subprocess.run(
-                    [find_powershell(), "-NoProfile", "-File", str(SCRIPTS_DIR / "Test-Skill.ps1"), "-Path", str(path), "-AsJson"],
+                    [find_powershell(), "-NoProfile", "-File", script, "-Path", str(path), "-AsJson"],
                     capture_output=True, text=True, encoding="utf-8", check=False,
                 )
                 self.assertEqual(json.loads(completed.stdout), check_skill.check_library(path))

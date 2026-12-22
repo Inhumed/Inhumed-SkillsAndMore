@@ -2,7 +2,8 @@
 #Requires -Modules @{ ModuleName = 'Pester'; ModuleVersion = '5.0.0'; MaximumVersion = '5.99.99' }
 <#
 .SYNOPSIS
-    TEMPLATE Pester 5 tests for template-script.ps1. Copy into the skill's scripts/tests/ folder and rename with the script.
+    TEMPLATE Pester 5 tests for template-script.ps1.
+    Copy into the skill's scripts/tests/ folder and rename with the script.
 #>
 
 BeforeAll {
@@ -57,7 +58,8 @@ Describe 'Measure-TextFile' {
         }
 
         It 'exits 2 when it cannot run' {
-            & $hostPath -NoProfile -File $scriptPath -Path (Join-Path -Path $TestDrive -ChildPath 'missing') 2>&1 | Out-Null
+            $missingPath = Join-Path -Path $TestDrive -ChildPath 'missing'
+            & $hostPath -NoProfile -File $scriptPath -Path $missingPath 2>&1 | Out-Null
             $LASTEXITCODE | Should -Be 2
         }
     }

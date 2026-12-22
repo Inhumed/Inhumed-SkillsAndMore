@@ -66,7 +66,8 @@ function Measure-TextFile {
     [System.Array]::Sort($names, [System.StringComparer]::Ordinal)
 
     $items = @(foreach ($name in $names) {
-            $text = [System.IO.File]::ReadAllText((Join-Path -Path $Path -ChildPath $name), [System.Text.Encoding]::UTF8)
+            $filePath = Join-Path -Path $Path -ChildPath $name
+            $text = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
             $words = @($text -split '\s+' | Where-Object { $_ }).Count
             Write-Verbose "${name}: $words words"
             [PSCustomObject][ordered]@{ name = $name; words = $words; flagged = ($words -gt $MaxWords) }

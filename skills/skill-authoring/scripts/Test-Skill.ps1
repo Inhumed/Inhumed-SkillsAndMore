@@ -101,7 +101,7 @@ function Test-PeopleOnly {
         True when the file's first lines say it is for people, not the model.
     #>
     param([string]$FilePath)
-    $head = @((Read-TextFile $FilePath) -split '\r?\n' | Select-Object -First $PeopleOnlyLines)
+    $head = @((Read-TextFile -FilePath $FilePath) -split '\r?\n' | Select-Object -First $PeopleOnlyLines)
     @($head | Where-Object { $_.ToLowerInvariant().Contains($PeopleOnlyNote) }).Count -gt 0
 }
 
@@ -126,6 +126,154 @@ function Read-Frontmatter {
     $null
 }
 
+function Test-SkillName {
+    <#
+    .SYNOPSIS
+        Checks the frontmatter name is present, well formed and the same as the folder name.
+    #>
+    param(
+        [string]$SkillName,
+        [string]$Name
+    )
+    if (-not $Name) {
+        New-Finding -Skill $SkillName -Check 'name' -Level 'error' -Message 'Frontmatter has no name.'
+        return
+    }
+
+    if ($Name -cnotmatch $NamePattern -or $Name.Length -gt $NameMaxChars) {
+        $message = "Name '$Name' must be lowercase letters, numbers and hyphens, up to $NameMaxChars characters."
+        New-Finding -Skill $SkillName -Check 'name' -Level 'error' -Message $message
+        return
+    }
+
+    if ($Name -cne $SkillName) {
+        $message = "Name '$Name' does not match folder '$SkillName'. Tools skip the skill silently."
+        New-Finding -Skill $SkillName -Check 'name-matches-folder' -Level 'error' -Message $message
+    }
+}
+
+function Test-SkillDescription {
+    <#
+    .SYNOPSIS
+        Checks the frontmatter description is present and within the limit.
+    #>
+    param(
+        [string]$SkillName,
+        [string]$Description
+    )
+    if (-not $Description) {
+        New-Finding -Skill $SkillName -Check 'description' -Level 'error' -Message 'Frontmatter has no description.'
+        return
+    }
+
+    $characters = Get-CodePointCount -Text $Description
+    if ($characters -gt $DescriptionMaxChars) {
+        $message = "Description is $characters characters; the limit is $DescriptionMaxChars."
+        New-Finding -Skill $SkillName -Check 'description' -Level 'error' -Message $message
+    }
+}
+
+function Test-SkillWordBudget {
+    <#
+    .SYNOPSIS
+        Checks the body against the word target (warning) and the cap (error).
+    #>
+    param(
+        [string]$SkillName,
+        [string]$Body
+    )
+    $words = @($Body -split '\s+' | Where-Object { $_ }).Count
+    if ($words -gt $BodyMaxWords) {
+        $message = "Body is $words words; the cap is $BodyMaxWords."
+        New-Finding -Skill $SkillName -Check 'word-budget' -Level 'error' -Message $message
+    }
+    elseif ($words -gt $BodyTargetWords) {
+        $message = "Body is $words words; the target is $BodyTargetWords."
+        New-Finding -Skill $SkillName -Check 'word-budget' -Level 'warning' -Message $message
+    }
+}
+
+function Test-SkillTestsFile {
+    <#
+    .SYNOPSIS
+        Checks the skill has a tests.md.
+    #>
+    param(
+        [System.IO.DirectoryInfo]$Folder
+    )
+    $testsFile = Join-Path -Path $Folder.FullName -ChildPath 'tests.md'
+    if (-not (Test-Path -Path $testsFile -PathType Leaf)) {
+        New-Finding -Skill $Folder.Name -Check 'tests-file' -Level 'error' -Message 'tests.md is missing.'
+    }
+}
+
+function Test-SkillListed {
+    <#
+    .SYNOPSIS
+        Checks the skill has a line in skill-index and in the README.
+    #>
+    param(
+        [string]$SkillName,
+        [string]$IndexText,
+        [string]$ReadmeText
+    )
+    if ($SkillName -ne 'skill-index' -and -not $IndexText.Contains("``$SkillName``")) {
+        $message = 'No line for this skill in skill-index.'
+        New-Finding -Skill $SkillName -Check 'index-line' -Level 'error' -Message $message
+    }
+    if (-not $ReadmeText.Contains("skills/$SkillName/")) {
+        $message = 'No line for this skill in the README.'
+        New-Finding -Skill $SkillName -Check 'readme-line' -Level 'error' -Message $message
+    }
+}
+
+function Test-SkillExtraFile {
+    <#
+    .SYNOPSIS
+        Checks SKILL.md mentions every other file the model may need to read.
+    #>
+    param(
+        [System.IO.DirectoryInfo]$Folder,
+        [string]$SkillText
+    )
+    $extraFileNames = @(Get-ChildItem -LiteralPath $Folder.FullName -File |
+            Where-Object { $NotMentionedFiles -cnotcontains $_.Name } |
+            ForEach-Object { $_.Name })
+
+    foreach ($fileName in (Get-SortedOrdinal -Value $extraFileNames)) {
+        if ($SkillText.Contains($fileName)) { continue }
+        if (Test-PeopleOnly -FilePath (Join-Path -Path $Folder.FullName -ChildPath $fileName)) { continue }
+
+        $message = "$fileName is not mentioned in SKILL.md, so the model won't know when to read it."
+        New-Finding -Skill $Folder.Name -Check 'file-mentioned' -Level 'warning' -Message $message
+    }
+}
+
+function Test-SkillRealData {
+    <#
+    .SYNOPSIS
+        Looks for real-looking SSNs in every text file, including subfolders.
+    #>
+    param(
+        [System.IO.DirectoryInfo]$Folder
+    )
+    $root = $Folder.FullName.TrimEnd('\', '/')
+    $relativePaths = @(Get-ChildItem -LiteralPath $root -File -Recurse |
+            Where-Object { $ScannedSuffixes -contains $_.Extension } |
+            ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') })
+
+    foreach ($relativePath in (Get-SortedOrdinal -Value $relativePaths)) {
+        $lines = (Read-TextFile -FilePath (Join-Path -Path $root -ChildPath $relativePath)) -split '\r?\n'
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match $SsnPattern) {
+                # The value is never repeated (phi-safety): only where it is.
+                $message = "Possible real SSN in $relativePath line $($i + 1)."
+                New-Finding -Skill $Folder.Name -Check 'real-data' -Level 'error' -Message $message
+            }
+        }
+    }
+}
+
 function Test-SkillFolder {
     <#
     .SYNOPSIS
@@ -148,78 +296,28 @@ function Test-SkillFolder {
         [string]$IndexText = '',
         [string]$ReadmeText = ''
     )
-    $name = $Folder.Name
+    $skillName = $Folder.Name
     $skillFile = Join-Path -Path $Folder.FullName -ChildPath 'SKILL.md'
     if (-not (Test-Path -Path $skillFile -PathType Leaf)) {
-        return New-Finding $name 'skill-file' 'error' 'SKILL.md is missing.'
+        return New-Finding -Skill $skillName -Check 'skill-file' -Level 'error' -Message 'SKILL.md is missing.'
     }
 
-    $text = Read-TextFile $skillFile
-    $parsed = Read-Frontmatter $text
+    $skillText = Read-TextFile -FilePath $skillFile
+    $parsed = Read-Frontmatter -Text $skillText
     if ($null -eq $parsed) {
-        return New-Finding $name 'frontmatter' 'error' 'SKILL.md has no frontmatter between --- lines.'
+        $message = 'SKILL.md has no frontmatter between --- lines.'
+        return New-Finding -Skill $skillName -Check 'frontmatter' -Level 'error' -Message $message
     }
 
-    $skillName = if ($parsed.Fields.ContainsKey('name')) { $parsed.Fields['name'] } else { '' }
-    if (-not $skillName) {
-        New-Finding $name 'name' 'error' 'Frontmatter has no name.'
-    }
-    elseif ($skillName -cnotmatch $NamePattern -or $skillName.Length -gt $NameMaxChars) {
-        New-Finding $name 'name' 'error' "Name '$skillName' must be lowercase letters, numbers and hyphens, up to $NameMaxChars characters."
-    }
-    elseif ($skillName -cne $name) {
-        New-Finding $name 'name-matches-folder' 'error' "Name '$skillName' does not match folder '$name'. Tools skip the skill silently."
-    }
-
-    $description = if ($parsed.Fields.ContainsKey('description')) { $parsed.Fields['description'] } else { '' }
-    $descriptionChars = Get-CodePointCount $description
-    if (-not $description) {
-        New-Finding $name 'description' 'error' 'Frontmatter has no description.'
-    }
-    elseif ($descriptionChars -gt $DescriptionMaxChars) {
-        New-Finding $name 'description' 'error' "Description is $descriptionChars characters; the limit is $DescriptionMaxChars."
-    }
-
-    $words = @($parsed.Body -split '\s+' | Where-Object { $_ }).Count
-    if ($words -gt $BodyMaxWords) {
-        New-Finding $name 'word-budget' 'error' "Body is $words words; the cap is $BodyMaxWords."
-    }
-    elseif ($words -gt $BodyTargetWords) {
-        New-Finding $name 'word-budget' 'warning' "Body is $words words; the target is $BodyTargetWords."
-    }
-
-    if (-not (Test-Path -Path (Join-Path -Path $Folder.FullName -ChildPath 'tests.md') -PathType Leaf)) {
-        New-Finding $name 'tests-file' 'error' 'tests.md is missing.'
-    }
-
-    if ($name -ne 'skill-index' -and -not $IndexText.Contains("``$name``")) {
-        New-Finding $name 'index-line' 'error' 'No line for this skill in skill-index.'
-    }
-    if (-not $ReadmeText.Contains("skills/$name/")) {
-        New-Finding $name 'readme-line' 'error' 'No line for this skill in the README.'
-    }
-
-    $extras = @(Get-ChildItem -LiteralPath $Folder.FullName -File | Where-Object { $NotMentionedFiles -cnotcontains $_.Name } |
-        ForEach-Object { $_.Name })
-    foreach ($extra in (Get-SortedOrdinal $extras)) {
-        if (-not $text.Contains($extra) -and -not (Test-PeopleOnly (Join-Path -Path $Folder.FullName -ChildPath $extra))) {
-            New-Finding $name 'file-mentioned' 'warning' "$extra is not mentioned in SKILL.md, so the model won't know when to read it."
-        }
-    }
-
-    $root = $Folder.FullName.TrimEnd('\', '/')
-    $scanned = @(Get-ChildItem -LiteralPath $Folder.FullName -File -Recurse |
-        Where-Object { $ScannedSuffixes -contains $_.Extension } |
-        ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') })
-    foreach ($relative in (Get-SortedOrdinal $scanned)) {
-        $lines = (Read-TextFile (Join-Path -Path $root -ChildPath $relative)) -split '\r?\n'
-        for ($i = 0; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match $SsnPattern) {
-                # The value is never repeated (phi-safety): only where it is.
-                New-Finding $name 'real-data' 'error' "Possible real SSN in $relative line $($i + 1)."
-            }
-        }
-    }
+    # The Python version runs the checks in the same order, so both list findings alike.
+    # A missing field reads as $null, which the checks treat as blank.
+    Test-SkillName -SkillName $skillName -Name $parsed.Fields['name']
+    Test-SkillDescription -SkillName $skillName -Description $parsed.Fields['description']
+    Test-SkillWordBudget -SkillName $skillName -Body $parsed.Body
+    Test-SkillTestsFile -Folder $Folder
+    Test-SkillListed -SkillName $skillName -IndexText $IndexText -ReadmeText $ReadmeText
+    Test-SkillExtraFile -Folder $Folder -SkillText $skillText
+    Test-SkillRealData -Folder $Folder
 }
 
 function Test-SkillLibrary {
@@ -245,9 +343,9 @@ function Test-SkillLibrary {
         throw "No skills folder under $Path. Pass the repo root with -Path."
     }
     $indexFile = Join-Path -Path (Join-Path -Path $skillsDir -ChildPath 'skill-index') -ChildPath 'SKILL.md'
-    $indexText = if (Test-Path -Path $indexFile -PathType Leaf) { Read-TextFile $indexFile } else { '' }
+    $indexText = if (Test-Path -Path $indexFile -PathType Leaf) { Read-TextFile -FilePath $indexFile } else { '' }
     $readmeFile = Join-Path -Path $Path -ChildPath 'README.md'
-    $readmeText = if (Test-Path -Path $readmeFile -PathType Leaf) { Read-TextFile $readmeFile } else { '' }
+    $readmeText = if (Test-Path -Path $readmeFile -PathType Leaf) { Read-TextFile -FilePath $readmeFile } else { '' }
 
     $folderNames = Get-SortedOrdinal @(Get-ChildItem -LiteralPath $skillsDir -Directory | ForEach-Object { $_.Name })
     if ($Skill) {
@@ -256,8 +354,8 @@ function Test-SkillLibrary {
     }
 
     $findings = @(foreach ($folderName in $folderNames) {
-            Test-SkillFolder -Folder (Get-Item -LiteralPath (Join-Path -Path $skillsDir -ChildPath $folderName)) `
-                -IndexText $indexText -ReadmeText $readmeText
+            $folder = Get-Item -LiteralPath (Join-Path -Path $skillsDir -ChildPath $folderName)
+            Test-SkillFolder -Folder $folder -IndexText $indexText -ReadmeText $readmeText
         })
     [PSCustomObject][ordered]@{
         checked  = @($folderNames).Count

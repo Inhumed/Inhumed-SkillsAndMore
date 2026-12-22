@@ -1,11 +1,11 @@
 ---
 name: logging-standards
-description: Sets where log files go, how they are named, what each line holds and how long they are kept, for any language. Use when writing or reviewing a script, installer or job that writes a log, or packaging one for BMC. Not for reading a log to find a fault (use troubleshooting) or setting up Windows Event Log.
+description: Sets where log files go, how they are named, what each line holds and when old ones are deleted, for any language. Use when writing or reviewing a script, installer or job that writes a log, or packaging one for BMC. Not for reading a log to find a fault (use troubleshooting) or setting up Windows Event Log.
 ---
 
 # Logging Standards
 
-Every log should tell support what ran, where, as whom, what changed and how it ended, without exposing member data. For the `C:\Install` folder layout, read `folders.md` when packaging for BMC.
+For the `C:\Install` folder layout, read `folders.md` when packaging for BMC.
 
 ## Rules
 
@@ -16,7 +16,7 @@ Every log should tell support what ran, where, as whom, what changed and how it 
 4. **🧾 Start and end lines.** Start: script name and version, computer, account it runs as, language version, and parameters with secrets removed. End: result, exit code and duration. A log with no end line means the script crashed.
 5. **📝 Audit trail.** Log every change on its own line: what, where, and before → after, or a count for bulk changes. A dry run logs "would" lines so it can be reviewed.
 6. **🔒 No PHI or secrets.** No member data, passwords, keys or connection strings. Log IDs only when needed, masked per `phi-safety`. Counts beat rows.
-7. **🧹 Retention.** After starting its new log, each script keeps the logs from its newest 50 runs in its own folder and deletes older ones. It deletes only files matching its own name pattern.
+7. **🧹 Retention.** Only for scripts that run regularly, such as remediations and scheduled jobs: after starting its new log, keep the newest 50 runs' logs and delete older ones, touching only files in its own folder that match its own name pattern. One-time work (install, uninstall, repair, one-off fix; nearly every deployed package) gets no cleanup code. If unsure, leave it out and say so.
 8. **🔚 Exit codes.** BMC packages run through the deployment wrapper and use its codes; read `exit-codes.md` when packaging or reading a package's result. Legacy standalone installers pass through 0, 1618, 1641, 1707 and 3010; anything else failed. Other scripts use 0 done, 1 finished with problems, 2 could not run. The end line always records the code.
 
 ## ♻ Shared code
@@ -29,4 +29,4 @@ Use one shared logging module per language (rule of three, `coding-principles`),
 ✅ `NotepadPP-<Shorthand>-Install-20261219_164910.log` holding `2026-12-19 16:49:10 [Info] [Install-NotepadPP] Installed 8.7.1, exit code 0`
 
 ## ✅ Self-check
-Run it once and open the log. Check the name matches rule 2, start and end lines exist, levels fit, no PHI or secrets appear, the exit code matches, and only 50 runs' logs remain. Mark anything not run ⚠.
+Run it once and open the log. Check the name matches rule 2, start and end lines exist, levels fit, no PHI or secrets appear, the exit code matches, and rule 7 fits how often it runs. Mark anything not run ⚠.

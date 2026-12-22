@@ -55,5 +55,10 @@
         PSAvoidUsingCmdletAliases  = @{
             Enable = $true
         }
+
+        PSAvoidLongLines           = @{
+            Enable            = $true
+            MaximumLineLength = 120
+        }
     }
 }

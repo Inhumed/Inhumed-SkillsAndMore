@@ -11,10 +11,10 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Functions use an approved Verb-Noun in PascalCase (check with `Get-Verb`).
 - Script files are `Verb-DescriptiveNoun.ps1`. Use another verb only when no approved verb fits.
 - Tests mirror the script: `Verb-Noun.Tests.ps1`. Modules are named for their contents, like `ClaimsReporting.psm1`.
-- Write full cmdlet names. ✅ `Get-ChildItem | Where-Object` 🛑 `gci | ?`
+- Write full cmdlet and parameter names. ✅ `Get-ChildItem -Path $LogFolder` 🛑 `gci $f`
 
 ## 2. 📏 Layout
-- 4-space indent, opening brace on the same line.
+- 4-space indent, opening brace on the same line. Splat a call too long for one line; no backticks.
 - One job per function, about 50 lines at most. Split anything longer.
 - ♻ Share code as functions in a `.psm1` module loaded with `Import-Module`, never by copying or dot-sourcing scripts between projects (rule of three, `coding-principles`).
 
@@ -53,7 +53,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 
 ## 💬 Comments
 - Help block (`.SYNOPSIS`, `.PARAMETER`, `.EXAMPLE`) on every script and function.
-- Inline comments explain *why*, never *what*.
+- Inline comments follow `coding-principles`.
 - 🛑 No change logs, dates, author names or commented-out code; Git keeps history.
 
 ## 🗂 Git and docs

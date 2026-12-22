@@ -22,6 +22,8 @@ select = [
     "T20",      # no print() outside main()
     "ANN",      # type hints on functions
     "D",        # docstrings
+    "C901",     # functions with too many branches
+    "ERA",      # commented-out code
 ]
 ignore = [
     "D203", "D213",  # pick one docstring layout

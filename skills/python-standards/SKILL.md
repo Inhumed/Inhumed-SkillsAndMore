@@ -44,7 +44,7 @@ Apply these rules, plus `coding-principles`, to all Python code. Start new work 
 - One-off scripts need smoke tests; shared modules need full coverage.
 
 ## 💬 Comments
-- Comments explain *why*, never *what*.
+- Comments follow `coding-principles`.
 - 🛑 No change logs, dates, author names or commented-out code; Git keeps history.
 - Each project has a README, written per `project-docs`.
 

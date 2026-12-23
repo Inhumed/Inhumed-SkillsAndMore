@@ -72,7 +72,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `tests.md` — test prompts and results; the layout every skill's `tests.md` copies.
   - `scripts.md` — when a skill should bundle a script, and the contract its PowerShell and Python versions share.
   - `template-script.ps1` / `template_script.py` (+ their tests) — matching starting skeletons for a skill's script.
-  - `scripts/Test-Skill.ps1` / `scripts/check_skill.py` — skill checker: name, description, word budget, tests.md, index and README lines, real-looking SSNs. Run before opening a PR.
+  - `scripts/Test-Skill.ps1` / `scripts/check_skill.py` — skill checker: name, description, header that every tool can read, one SKILL.md per skill, word budget, tests.md, index and README lines, real-looking SSNs. Run before opening a PR.
 
 ## Starter prompt
 
@@ -81,6 +81,22 @@ For chat tools that can't read this repo, such as Copilot Chat: upload `AGENTS.m
 ```
 Follow AGENTS.md for the SkillsAndMore skills I uploaded. Name the active skills in your first reply.
 ```
+
+## Use in Claude
+
+This repo is also a Claude plugin (`.claude-plugin/`), so one import adds every skill in `skills/`.
+
+1. In Claude, open **Customize > Plugins > Add > Add marketplace**.
+2. Enter `Inhumed/Inhumed-SkillsAndMore`.
+3. Select **SkillsAndMore**, then **Add**.
+4. Optional: turn on **Sync automatically** for the marketplace, so merged changes arrive on their own.
+5. A plugin doesn't load `AGENTS.md`, so add this line to your personal preferences in Claude's settings:
+
+```
+At the start of every chat, load the governance and phi-safety skills from the SkillsAndMore plugin and follow them throughout. Load other SkillsAndMore skills only when the task needs them, and name the active skills in your first reply.
+```
+
+⚠ This setup worked in the Claude app on 2026-12-23, but importing from this address hasn't been tested yet. The app imports every `SKILL.md` it finds under `skills/`, at any depth, so test samples use another file name.
 
 ## Check the skills
 

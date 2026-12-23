@@ -1,0 +1,14 @@
+{
+  "name": "skillsandmore",
+  "description": "The SkillsAndMore skill library, packaged as one Claude plugin.",
+  "owner": {
+    "name": "Inhumed"
+  },
+  "plugins": [
+    {
+      "name": "skillsandmore",
+      "source": "./",
+      "description": "Portable governance and working skills for Claude."
+    }
+  ]
+}

@@ -18,11 +18,27 @@ from pathlib import Path
 TESTS_DIR = Path(__file__).resolve().parent
 SCRIPTS_DIR = TESTS_DIR.parent
 REPO_ROOT = SCRIPTS_DIR.parents[2]
-FIXTURE = TESTS_DIR / "fixtures" / "library"
+FIXTURE_SOURCE = TESTS_DIR / "fixtures" / "library"
 EXPECTED = json.loads((TESTS_DIR / "fixtures" / "expected.json").read_text(encoding="utf-8"))
 
 sys.path.insert(0, str(SCRIPTS_DIR))
 import check_skill  # noqa: E402
+
+
+def build_fixture(target: Path) -> Path:
+    """Copy the fixture library, turning each SKILL.fixture.md into SKILL.md.
+
+    The stored name differs because the Claude app imports every SKILL.md in the repo's skills as a real skill.
+    """
+    shutil.copytree(FIXTURE_SOURCE, target)
+    for file in list(target.rglob("SKILL.fixture.md")):
+        file.rename(file.with_name("SKILL.md"))
+    return target
+
+
+# Kept for the whole run and removed when Python exits.
+FIXTURE_TEMP = tempfile.TemporaryDirectory()
+FIXTURE = build_fixture(Path(FIXTURE_TEMP.name) / "library")
 
 
 class FixtureLibraryTests(unittest.TestCase):
@@ -70,6 +86,34 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(len(real), 1, "only the non-000 value is flagged")
         self.assertIn("data.csv line 2", real[0]["message"])
         self.assertNotIn(value, json.dumps(findings))
+
+
+class DescriptionYamlTests(unittest.TestCase):
+    def test_flags_text_that_breaks_the_header(self):
+        for description in ("Does X: then Y.", "Does X #1.", "Ends with a colon:", "[Does] X.", "`Does` X."):
+            with self.subTest(description=description):
+                checks = [f["check"] for f in check_skill.check_description("sample", description)]
+                self.assertEqual(checks, ["description-yaml"])
+
+    def test_allows_harmless_colons_and_hashes(self):
+        for description in ("Does X at 10:30.", "Writes C# code."):
+            with self.subTest(description=description):
+                self.assertEqual(check_skill.check_description("sample", description), [])
+
+
+class NestedSkillTests(unittest.TestCase):
+    def test_flags_a_skill_file_below_the_top_level(self):
+        with tempfile.TemporaryDirectory() as temp:
+            library = Path(temp) / "library"
+            shutil.copytree(FIXTURE, library)
+            nested = library / "skills" / "good-skill" / "samples" / "extra"
+            nested.mkdir(parents=True)
+            (nested / "SKILL.md").write_text("Sample.", encoding="utf-8")
+
+            findings = check_skill.check_library(library, "good-skill")["findings"]
+
+        self.assertEqual([f["check"] for f in findings], ["nested-skill"])
+        self.assertIn("samples/extra/SKILL.md", findings[0]["message"])
 
 
 class LibraryTests(unittest.TestCase):

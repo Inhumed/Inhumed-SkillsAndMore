@@ -41,6 +41,9 @@ $ErrorActionPreference = 'Stop'
 $NamePattern = '^[a-z0-9]+(-[a-z0-9]+)*$'
 $NameMaxChars = 64          # Agent Skills standard limit.
 $DescriptionMaxChars = 400  # SkillsAndMore rule; the standard allows 1024.
+# Unquoted YAML breaks or gets cut short on these. Some tools forgive it; strict ones don't.
+$YamlSafeStart = '^[A-Za-z0-9]'
+$YamlBreaking = ':(\s|$)|\s#'
 $BodyTargetWords = 400
 $BodyMaxWords = 600
 # A real-looking SSN. Fake ones start with 000 (see phi-safety), so they are skipped.
@@ -155,7 +158,7 @@ function Test-SkillName {
 function Test-SkillDescription {
     <#
     .SYNOPSIS
-        Checks the frontmatter description is present and within the limit.
+        Checks the frontmatter description is present, within the limit and safe as unquoted YAML.
     #>
     param(
         [string]$SkillName,
@@ -170,6 +173,10 @@ function Test-SkillDescription {
     if ($characters -gt $DescriptionMaxChars) {
         $message = "Description is $characters characters; the limit is $DescriptionMaxChars."
         New-Finding -Skill $SkillName -Check 'description' -Level 'error' -Message $message
+    }
+    if ($Description -notmatch $YamlSafeStart -or $Description -match $YamlBreaking) {
+        $message = 'Description must start with a letter or number and have no colon or # beside a space.'
+        New-Finding -Skill $SkillName -Check 'description-yaml' -Level 'error' -Message $message
     }
 }
 
@@ -249,6 +256,25 @@ function Test-SkillExtraFile {
     }
 }
 
+function Test-SkillNested {
+    <#
+    .SYNOPSIS
+        Checks no SKILL.md sits deeper in the folder: the Claude app imports each one as a real skill.
+    #>
+    param(
+        [System.IO.DirectoryInfo]$Folder
+    )
+    $root = $Folder.FullName.TrimEnd('\', '/')
+    $nestedPaths = @(Get-ChildItem -LiteralPath $root -File -Recurse |
+            Where-Object { $_.Name -ceq 'SKILL.md' -and $_.DirectoryName -ne $root } |
+            ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') })
+
+    foreach ($nestedPath in (Get-SortedOrdinal -Value $nestedPaths)) {
+        $message = "$nestedPath would be imported as a skill. Rename it."
+        New-Finding -Skill $Folder.Name -Check 'nested-skill' -Level 'error' -Message $message
+    }
+}
+
 function Test-SkillRealData {
     <#
     .SYNOPSIS
@@ -317,6 +343,7 @@ function Test-SkillFolder {
     Test-SkillTestsFile -Folder $Folder
     Test-SkillListed -SkillName $skillName -IndexText $IndexText -ReadmeText $ReadmeText
     Test-SkillExtraFile -Folder $Folder -SkillText $skillText
+    Test-SkillNested -Folder $Folder
     Test-SkillRealData -Folder $Folder
 }
 

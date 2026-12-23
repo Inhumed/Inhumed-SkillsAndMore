@@ -23,6 +23,9 @@ from pathlib import Path
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME_MAX_CHARS = 64  # Agent Skills standard limit.
 DESCRIPTION_MAX_CHARS = 400  # SkillsAndMore rule; the standard allows 1024.
+# Unquoted YAML breaks or gets cut short on these. Some tools forgive it; strict ones don't.
+YAML_SAFE_START = re.compile(r"^[A-Za-z0-9]")
+YAML_BREAKING = re.compile(r":(\s|$)|\s#")
 BODY_TARGET_WORDS = 400
 BODY_MAX_WORDS = 600
 # A real-looking SSN. Fake ones start with 000 (see phi-safety), so they are skipped.
@@ -80,14 +83,18 @@ def check_name(skill: str, name: str) -> list[dict]:
 
 
 def check_description(skill: str, description: str) -> list[dict]:
-    """Check the frontmatter description is present and within the limit."""
+    """Check the frontmatter description is present, within the limit and safe as unquoted YAML."""
     if not description:
         return [new_finding(skill, "description", "error", "Frontmatter has no description.")]
 
+    findings = []
     if len(description) > DESCRIPTION_MAX_CHARS:
         message = f"Description is {len(description)} characters; the limit is {DESCRIPTION_MAX_CHARS}."
-        return [new_finding(skill, "description", "error", message)]
-    return []
+        findings.append(new_finding(skill, "description", "error", message))
+    if not YAML_SAFE_START.match(description) or YAML_BREAKING.search(description):
+        message = "Description must start with a letter or number and have no colon or # beside a space."
+        findings.append(new_finding(skill, "description-yaml", "error", message))
+    return findings
 
 
 def check_word_budget(skill: str, body: str) -> list[dict]:
@@ -131,6 +138,15 @@ def check_extra_files_mentioned(folder: Path, skill_text: str) -> list[dict]:
     return findings
 
 
+def check_nested_skills(folder: Path) -> list[dict]:
+    """Check no SKILL.md sits deeper in the folder: the Claude app imports each one as a real skill."""
+    nested_paths = [file.relative_to(folder).as_posix() for file in folder.rglob("SKILL.md") if file.parent != folder]
+    return [
+        new_finding(folder.name, "nested-skill", "error", f"{path} would be imported as a skill. Rename it.")
+        for path in sorted(nested_paths)
+    ]
+
+
 def check_real_data(folder: Path) -> list[dict]:
     """Look for real-looking SSNs in every text file, including subfolders."""
     scanned_files = [file for file in folder.rglob("*") if file.is_file() and file.suffix in SCANNED_SUFFIXES]
@@ -168,6 +184,7 @@ def check_skill(folder: Path, index_text: str, readme_text: str) -> list[dict]:
         *check_tests_file(folder),
         *check_listed(skill, index_text, readme_text),
         *check_extra_files_mentioned(folder, skill_text),
+        *check_nested_skills(folder),
         *check_real_data(folder),
     ]
 

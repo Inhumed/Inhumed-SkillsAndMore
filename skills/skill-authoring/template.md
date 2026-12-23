@@ -23,7 +23,8 @@ One sentence: what this skill makes the model do, and why.
 <!--
 Before you publish (remove this block):
 - name matches the folder name exactly
-- description is "Does X. Use when Y. Not for Z.", under 400 characters
+- description is "Does X. Use when Y. Not for Z.", under 400 characters, with no colon or # beside a space
+- every file it needs is in this folder; other skills are named, not linked by path
 - body is about 400 words, 600 at most
 - examples use fake data only
 - tests.md has 3 prompts and 2 near misses, with results

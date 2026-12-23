@@ -9,7 +9,12 @@ BeforeAll {
     $scriptPath = Join-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -ChildPath 'Test-Skill.ps1'
     # Dot-source so the functions load without running the script.
     . $scriptPath
-    $fixture = Join-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath 'fixtures') -ChildPath 'library'
+    # Stored as SKILL.fixture.md because the Claude app imports every SKILL.md in the repo's skills as a real skill.
+    $fixtureSource = Join-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath 'fixtures') -ChildPath 'library'
+    $fixture = Join-Path -Path $TestDrive -ChildPath 'fixture-library'
+    Copy-Item -Path $fixtureSource -Destination $fixture -Recurse
+    Get-ChildItem -LiteralPath $fixture -Filter 'SKILL.fixture.md' -File -Recurse |
+        Rename-Item -NewName 'SKILL.md'
     $expectedPath = Join-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath 'fixtures') -ChildPath 'expected.json'
     $expected = [System.IO.File]::ReadAllText($expectedPath) | ConvertFrom-Json
     $repoRoot = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath '../../../..')).Path
@@ -63,10 +68,45 @@ Describe 'Test-SkillLibrary' {
         }
     }
 
+    Context 'Nested skill file' {
+        It 'flags a SKILL.md below the top level' {
+            $library = Join-Path -Path $TestDrive -ChildPath 'nested-library'
+            Copy-Item -Path $fixture -Destination $library -Recurse
+            $nested = Join-Path -Path $library -ChildPath 'skills/good-skill/samples/extra'
+            New-Item -Path $nested -ItemType Directory -Force | Out-Null
+            [System.IO.File]::WriteAllText((Join-Path -Path $nested -ChildPath 'SKILL.md'), 'Sample.')
+
+            $findings = @((Test-SkillLibrary -Path $library -Skill 'good-skill').findings)
+
+            $findings.Count | Should -Be 1
+            $findings[0].check | Should -Be 'nested-skill'
+            $findings[0].message | Should -BeLike '*samples/extra/SKILL.md*'
+        }
+    }
+
     Context 'Skills library' {
         It 'has no errors' {
             (Test-SkillLibrary -Path $repoRoot).errors | Should -Be 0
         }
+    }
+}
+
+Describe 'Test-SkillDescription' {
+    It 'flags text that breaks the header: <Text>' -TestCases @(
+        @{ Text = 'Does X: then Y.' }
+        @{ Text = 'Does X #1.' }
+        @{ Text = 'Ends with a colon:' }
+        @{ Text = '[Does] X.' }
+        @{ Text = '`Does` X.' }
+    ) {
+        (Test-SkillDescription -SkillName 'sample' -Description $Text).check | Should -Be 'description-yaml'
+    }
+
+    It 'allows harmless colons and hashes: <Text>' -TestCases @(
+        @{ Text = 'Does X at 10:30.' }
+        @{ Text = 'Writes C# code.' }
+    ) {
+        Test-SkillDescription -SkillName 'sample' -Description $Text | Should -BeNullOrEmpty
     }
 }
 

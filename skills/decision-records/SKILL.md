@@ -21,5 +21,5 @@ Record any non-obvious choice someone might later ask "why did we do it this way
 ✅ `0002-share-repo-for-team-scripts.md`, Status: Accepted. Alternatives: GitHub (not allowed by policy for this team) and do nothing (scripts stay on desktops). Downside: no pull request screen, so reviews use the PR template as a checklist.
 
 ## Guardrails
-- 🛑 Never edit a record after it is accepted, except to set its status to "Replaced by NNNN". A changed decision gets a new record that names the one it replaces.
+- 🛑 Never edit a record after it is accepted, except to set its status to "Replaced by NNNN" or to fix a typo or broken link that doesn't change the meaning. A changed decision gets a new record that names the one it replaces.
 - Routine changes belong in commit messages, not here.

@@ -1,4 +1,6 @@
 (password|passwd|pwd|secret|api[_-]?key|access[_-]?key|token)["']?[[:space:]]*[:=][[:space:]]*["']?[^[:space:]"'$]{4,}
+key["']?[[:space:]]*[:=][[:space:]]*["'][^[:space:]"'$]{4,}["']
+key["']?[[:space:]]*[:=][[:space:]]*[A-Za-z0-9+/_-]*[0-9][A-Za-z0-9+/_=-]{7,}
 -----BEGIN [A-Z ]*PRIVATE KEY-----
 AKIA[0-9A-Z]{16}
 gh[pousr]_[A-Za-z0-9]{36}

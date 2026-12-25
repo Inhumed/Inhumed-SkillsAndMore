@@ -13,6 +13,7 @@
         }
 
         # Flag cmdlets and parameters missing from Windows PowerShell 5.1.
+        # In Pester 5 tests it also flags every Should parameter, because 5.1 ships Pester 3.4. That is expected.
         PSUseCompatibleCommands    = @{
             Enable         = $true
             TargetProfiles = @(

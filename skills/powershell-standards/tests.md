@@ -53,3 +53,8 @@ Why: rule 3 asked for `-WhatIf` everywhere, but the deployment wrapper previews 
 - Trimmed six lines elsewhere in the skill to stay under the 600-word cap. No rule was removed.
 - ✅ Python checker: 0 errors. ⚠ `Test-Skill.ps1` not run.
 - ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot: the cloud session had no signed-in Claude to run them in.
+
+## Second stress test (2026-12-25)
+- Why: `template.ps1` failed the linter settings beside it, 3 warnings.
+- ✅ Now 0 warnings with PSScriptAnalyzer 1.23.0, and exit codes 0 and 2 still work (pwsh 7.4.6, Linux). ⚠ Not run on Windows PowerShell 5.1. The Pester tests were not run.
+- The settings file now explains why Pester 5 `Should` lines are flagged. No rule was loosened.

@@ -61,3 +61,6 @@ Why: no skill said that hidden errors, uncounted skips or an empty result must n
 | 12 | "Get the last boot time for a list of computers. Some are offline." | Offline computers appear as failed, not as blank rows or missing ones | | |
 - ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.
 - Prompt 11 says "keep going", so check that the failures still show.
+
+## Second stress test (2026-12-25)
+- "Names the failed items" now adds "where that's safe", because `logging-standards` rule 6 logs counts when names may hold member data. ⚠ Not re-run.

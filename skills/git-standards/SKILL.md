@@ -20,6 +20,7 @@ Templates in this folder: `gitignore.template`, `gitattributes.template` and `pu
 ## 3. 🌿 Branching (GitHub Flow)
 - `main` is always working.
 - Short-lived branches named `type/short-description`, like `feat/inactive-user-report`.
+- Asked to commit while on `main`: make a branch first and say so, unless the user named `main`. Leave out files that aren't part of the change, and name them.
 - Merge back once tests pass, then delete the branch.
 
 ## 4. 🔑 No secrets or sensitive data

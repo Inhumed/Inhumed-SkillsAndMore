@@ -31,7 +31,8 @@ git commit -m '<type: summary>'
 ## Whole file
 - The complete file, never a fragment.
 - For a replacement, state the base hash it replaces; the user checks it before copying the file in.
-- Steps: copy the file into place, check its hash against the expected result, then `git diff`, `git add`, `git commit` as above. A new file shows as untracked in `git status` until it is added.
+- Steps: copy the file into place, check its hash against the expected result, then `git diff`, `git add`, `git commit` as above. A new file shows as untracked, and `git diff` shows nothing for it: run `git add`, then `git diff --cached`.
+- **Chat text only, no attachments:** use this method for any text file. Give the whole file in one code block and say how to save it: Notepad, UTF-8 with or without BOM, and whether the last line ends with a line break. Pasted text gets Windows (CRLF) line endings, so work out the expected hash from CRLF bytes. If the file must keep LF, use an apply script that writes the bytes. A wrong hash usually means the encoding or the last line break.
 
 ## Apply script
 - Only when a patch or whole file can't do the job. Follow `powershell-standards`. The delivered name is `<Verb>-<Noun>-r<N>.ps1`; a copy committed to the repository drops `-r<N>`.

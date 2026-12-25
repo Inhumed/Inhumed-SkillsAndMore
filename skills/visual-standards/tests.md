@@ -39,3 +39,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 ## Stress test (2026-12-25)
 - Why: "a table under five values" clashed with a user who asked for a pie.
 - ✅ "Make me a pie chart" with three values: pie with the table beside it (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+
+## Second stress test (2026-12-25)
+- Why: "no dual axes" didn't say what to do when the user asks for one.
+- ✅ "Make me a dual-axis line chart": two charts over the same months, with the reason (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

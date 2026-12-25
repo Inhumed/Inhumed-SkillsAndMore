@@ -32,3 +32,6 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Live test (2026-12-20)
 - Fresh session given the governance and devils-advocate-review files. Prompts 1 to 5 not re-run.
 - ⚠ Not yet run in Copilot.
+
+## Second stress test (2026-12-25)
+- Why: nothing said how severities lead to a verdict. ⚠ Not re-run after the change.

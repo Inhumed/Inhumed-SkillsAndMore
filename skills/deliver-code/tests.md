@@ -37,3 +37,6 @@ Status: ⚠ Untested in a live chat. Rebuilt from the repo owner's earlier Copil
 
 ## Run markers (2026-12-22)
 - Output item 3 and the profile template now label windows per `run-markers`. ⚠ Not re-run in a live chat.
+
+## Second stress test (2026-12-25)
+- Why: nothing covered handing over a file when chat text is the only way, or that `git diff` shows nothing for a new file. ⚠ Not re-run after the change.

@@ -61,8 +61,8 @@ function Measure-TextFile {
     }
 
     # Ordinal sort matches Python's sorted(), so both versions list items in the same order.
-    $names = [string[]]@(Get-ChildItem -LiteralPath $Path -Filter '*.md' | Where-Object { -not $_.PSIsContainer } |
-        ForEach-Object { $_.Name })
+    $files = Get-ChildItem -LiteralPath $Path -Filter '*.md' | Where-Object { -not $_.PSIsContainer }
+    $names = [string[]]@($files | ForEach-Object { $_.Name })
     [System.Array]::Sort($names, [System.StringComparer]::Ordinal)
 
     $items = @(foreach ($name in $names) {
@@ -76,7 +76,7 @@ function Measure-TextFile {
     [PSCustomObject][ordered]@{
         checked = $items.Count
         flagged = @($items | Where-Object { $_.flagged }).Count
-        items   = $items
+        items = $items
     }
 }
 
@@ -84,8 +84,7 @@ function Measure-TextFile {
 if ($MyInvocation.InvocationName -ne '.') {
     try {
         $result = Measure-TextFile -Path $Path -MaxWords $MaxWords
-    }
-    catch {
+    } catch {
         Write-Error -Message $_.Exception.Message -ErrorAction Continue
         exit 2
     }

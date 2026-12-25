@@ -14,7 +14,7 @@ Test ideas against each other instead of collecting support for a favorite. For 
 3. **📋 List evidence and assumptions separately.** Give each item its source and a short reliability note (strong, weak, unverified).
 4. **🔢 Build a matrix.** Score each item against each hypothesis: C = consistent, I = inconsistent, N = neutral. For options instead of causes: C = in its favor, I = against it.
 5. **✂ Drop non-diagnostic evidence.** If an item fits every hypothesis equally, it can't tell them apart. Set it aside.
-6. **📊 Rank by fewest inconsistencies,** not by most support. One strong inconsistency outweighs many weak agreements. A tie: say so, lean on the most important item, keep confidence Low, and name the test that would break it.
+6. **📊 Rank by fewest inconsistencies,** not by most support. Count strong ones first, then weak ones: one strong inconsistency outweighs several weak ones, and any number of agreements. Strong means reliable evidence that is hard to explain away. An option with no evidence isn't ranked; list it with the check it needs. A tie: say so, lean on the most important item, keep confidence Low, and name the test that would break it.
 7. **😈 Stress test the leader.** Ask what would have to be true for it to be wrong, and which single item it leans on most. If that item is weak or unverified, say so.
 8. **✅ State the conclusion** with a confidence level and what would change it.
 
@@ -24,7 +24,7 @@ Test ideas against each other instead of collecting support for a favorite. For 
 |---|---|---|---|---|---|
 | ... | ... | ... | C | I | N |
 
-- **Ranking:** hypotheses ordered by fewest inconsistencies.
+- **Ranking:** hypotheses ordered by fewest strong inconsistencies, then fewest weak.
 - **Confidence:** High, Moderate or Low, with a one-line reason. Mark each fact it rests on ✅ checked or ⚠ unverified.
 - 🔎 **What would change my mind:** specific findings that would flip the ranking.
 - 🧪 **Next tests:** the checks that would close the biggest gaps.

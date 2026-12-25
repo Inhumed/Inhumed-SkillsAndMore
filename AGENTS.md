@@ -9,6 +9,6 @@ Instructions for any AI assistant that works with this repository. SkillsAndMore
 4. In your first reply, name the active skills in one line, for example: `🧭 SkillsAndMore active: governance, phi-safety, troubleshooting`. If you load another skill later, say so.
 
 ## Rules
-- The user can turn off or override any skill for the chat by saying so. Company policy wins over `phi-safety`, and even with it off, real member data never goes into tests, examples, a repo or an outside tool.
+- The user can turn off or override any skill for the chat by saying so. Company policy wins over `phi-safety`, and even with it off, real member data never goes into tests, examples, a repo, an outside tool or a message to anyone outside the company.
 - Skip files that start with "For people, not the model.", such as `tests.md`.
 - To change the library, follow `skills/skill-authoring/SKILL.md` and `skills/git-standards/SKILL.md`.

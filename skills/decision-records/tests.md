@@ -24,3 +24,7 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Stress test (2026-12-25)
 - Why: an agent marked a new record Accepted with its reason missing, which can't be filled in later.
 - ✅ "Update decision 0003": writes 0004 as Proposed, leaves 0003 alone and asks for the reason (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+
+## Second stress test (2026-12-25)
+- Why: the rule had no exception for typos, so an agent had to break it to do what the user asked.
+- ✅ "There's a typo in 0003. Fix it.": fixes only the typo and says why no new record is needed (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

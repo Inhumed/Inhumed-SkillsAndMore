@@ -19,7 +19,7 @@ select = [
     "E722",     # no bare `except:`
     "S",        # security: hardcoded passwords, unsafe calls
     "PTH",      # use pathlib, not os.path
-    "T20",      # no print() outside main()
+    "T20",      # no print(); main() uses sys.stdout.write
     "ANN",      # type hints on functions
     "D",        # docstrings
     "C901",     # functions with too many branches
@@ -33,7 +33,6 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "test_*.py" = ["S101", "D", "ANN", "T20"]   # tests use assert and need no docstrings
 "tests/*.py" = ["S101", "D", "ANN", "T20"]
-"template.py" = ["T20"]                      # main() prints the result
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "."]

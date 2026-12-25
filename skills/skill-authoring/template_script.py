@@ -63,11 +63,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if args.json:
-        print(json.dumps(result, indent=2))
+        sys.stdout.write(json.dumps(result, indent=2) + "\n")
     else:
-        print(f"Checked {result['checked']} files: {result['flagged']} over {args.max_words} words.")
+        sys.stdout.write(f"Checked {result['checked']} files: {result['flagged']} over {args.max_words} words.\n")
         for item in result["items"]:
-            print(f"{'OVER' if item['flagged'] else 'ok':<5} {item['words']:>6}  {item['name']}")
+            sys.stdout.write(f"{'OVER' if item['flagged'] else 'ok':<5} {item['words']:>6}  {item['name']}\n")
     return 1 if result["flagged"] else 0
 
 

@@ -55,3 +55,6 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 - The first import in the Claude app also listed `good-skill` and `wrong-name`, which are the checker's test samples. The command-line install didn't: it reads one level under `skills/`, while the app appears to search every level.
 - The samples are now stored as `SKILL.fixture.md`, and the tests rename them in a temporary copy. A new `nested-skill` check stops any other `SKILL.md` from slipping in.
 - ✅ Python tests (12, including parity) and Pester tests (17) pass on PowerShell 7.4.6 on Linux. ⚠ Not run on Windows PowerShell 5.1, and the app import needs a re-check after merging.
+
+## Stress test (2026-12-25)
+- `template_script.py` and `check_skill.py` now use `sys.stdout.write`, matching `python-standards`.

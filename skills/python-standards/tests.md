@@ -29,3 +29,8 @@ Status: ⚠ Untested in a live chat. `template.py` passes ruff 0.17.7 and its 9 
 ## Readable code (2026-12-22)
 - Comments now follow `coding-principles`. Ruff also checks for functions with too many branches (`C901`) and commented-out code (`ERA`).
 - ✅ With ruff 0.17.7, both templates pass check and format, and the 9 pytest tests pass (Python 3 in the cloud).
+
+## Stress test (2026-12-25)
+- Why: the skill let `main()` print, but the settings allowed that only in a file named `template.py`.
+- `main()` now uses `sys.stdout.write`, and the exception is gone.
+- ✅ Ruff 0.17.8 check and format pass on the template, also under another file name. All 9 pytest tests pass.

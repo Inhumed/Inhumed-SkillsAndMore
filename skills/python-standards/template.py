@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s", error)
         return 2
 
-    print(summary.to_string(index=False))
+    sys.stdout.write(summary.to_string(index=False) + "\n")
     return 1 if "(blank)" in summary[args.group_by].values else 0
 
 

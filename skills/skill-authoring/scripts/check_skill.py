@@ -243,7 +243,8 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s", error)
         return 2
 
-    print(json.dumps(result, indent=2) if args.json else format_text(result))
+    text = json.dumps(result, indent=2) if args.json else format_text(result)
+    sys.stdout.write(text + "\n")
     return 1 if result["errors"] else 0
 
 

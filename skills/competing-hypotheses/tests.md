@@ -28,3 +28,7 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Stress test (2026-12-25)
 - Why: no rule for scoring options instead of causes, or for a tie. Steps 4 and 6 now cover both.
 - ⚠ Not re-run after the change.
+
+## Second stress test (2026-12-25)
+- Why: counting alone ranked an option with 2 points against, one strong, above one with 3 weak points.
+- ✅ "Help me pick a monitoring tool": counts strong and weak points separately, and lists options with no evidence unranked (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

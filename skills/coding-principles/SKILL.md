@@ -25,7 +25,7 @@ Write for a teammate who has never seen this code and must fix it without the au
 
 ## 🚨 Failures stay visible
 1. **🛑 No hidden errors.** Never swallow an error or replace it with a value that looks real, such as 0 or an empty list. Handle it, record it and carry on, or stop.
-2. **🔢 Count what was missed.** A run that carries on past failures ends with done, failed and skipped counts, names the failed items, and doesn't report plain success.
+2. **🔢 Count what was missed.** A run that carries on past failures ends with done, failed and skipped counts, names the failed items where that's safe, and doesn't report plain success.
 3. **✅ Check the result.** "No error" isn't proof. Confirm the file, row or setting is there before reporting success. Treat an unexpected 0 rows as a failure.
 
 ## Examples

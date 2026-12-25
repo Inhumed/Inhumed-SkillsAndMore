@@ -15,7 +15,18 @@ Read before a repo or file goes public or to a wider audience. A search finds on
    ```powershell
    git grep -nIiE -f 'C:\Private\search-patterns.txt'
    ```
-   C. File names, then author names and commit messages:
+   C. The contents of every commit, not just today's files. Expect `Failed searches: 0`; the same match can show once per commit:
+   ```powershell
+   $failed = 0
+   foreach ($commit in (git rev-list --all)) {
+       git grep -nIiF -f 'C:\Private\private-words.txt' $commit
+       if ($LASTEXITCODE -gt 1) { $failed++ }
+       git grep -nIiE -f 'C:\Private\search-patterns.txt' $commit
+       if ($LASTEXITCODE -gt 1) { $failed++ }
+   }
+   "Failed searches: $failed"
+   ```
+   D. File names, then author names and commit messages:
    ```powershell
    git ls-files
    git log --all --format='%an <%ae> %cn <%ce> %s %b'

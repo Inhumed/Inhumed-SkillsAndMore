@@ -58,3 +58,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 
 ## Stress test (2026-12-25)
 - `template_script.py` and `check_skill.py` now use `sys.stdout.write`, matching `python-standards`.
+
+## Second stress test (2026-12-25)
+- Why: an agent recorded the "without the skill" results before running them, and "skip the questions" and when to commit weren't covered. ⚠ Not re-run after the change.
+- ✅ `template-script.ps1` now passes the linter settings in `powershell-standards`. Same results and exit codes as the Python version on two folders (pwsh 7.4.6, Linux).

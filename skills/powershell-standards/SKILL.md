@@ -14,7 +14,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Write full cmdlet and parameter names. ✅ `Get-ChildItem -Path $LogFolder` 🛑 `gci $f`
 
 ## 2. 📏 Layout
-- 4-space indent, opening brace on the same line. Splat a call too long for one line; no backticks.
+- 4-space indent, opening brace on the same line, `} catch {` too. Splat a call too long for one line; no backticks.
 - One job per function, about 50 lines at most.
 - ♻ Share code as functions in a `.psm1` module loaded with `Import-Module`, never by copying or dot-sourcing scripts between projects (rule of three, `coding-principles`).
 
@@ -56,7 +56,6 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 
 ## 💬 Comments
 - Help block (`.SYNOPSIS`, `.PARAMETER`, `.EXAMPLE`) on every script and function.
-- Inline comments follow `coding-principles`.
 - 🛑 No change logs, dates, author names or commented-out code; Git keeps history.
 
 ## 🗂 Git and docs

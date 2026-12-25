@@ -15,7 +15,7 @@ Saved memories load into every chat, so each entry must earn its space.
    - **T2 Already written** in a supplied file: Drop, naming file and section. No files supplied: skip this test and list it under Not checked.
    - **T3 Not stated**, an inference about the user: Drop, or NeedsEvidence if they may have said it.
    - **T4 Not durable** (one project, task or week): Move or Drop.
-   - **T5 Overlap** with another entry: Merge, or Replace the older. A conflict with no clear winner goes to Open questions.
+   - **T5 Overlap** with another entry: Merge, or Replace the older. A conflict with no clear winner: Open, and ask which one wins.
    - **T6 Durable convention or fact** the user stated, such as a preference or their team: Keep, in the fewest words that keep the rule.
 3. **✍ Draft replacements.** Group by theme into at most five messages, each starting "Remember:", plain text, conventions and stated facts only. Never add a rule or change a meaning. The new set must be shorter than the old.
 4. **📦 Draft moves.** Write Move entries as replacement lines for the matching section of the state file, not as history.
@@ -23,11 +23,11 @@ Saved memories load into every chat, so each entry must earn its space.
 
 ## Output
 1. One line: reviewed, kept, changed, moved, dropped.
-2. Table: `# | Entry (first words) | Disposition | Test | Reason or where written`. Dispositions: Keep, Replace, Merge, Move, Drop, NeedsEvidence.
+2. Table: `# | Entry (first words) | Disposition | Test | Reason or where written`. Dispositions: Keep, Replace, Merge, Move, Drop, NeedsEvidence, Open.
 3. Each replacement message in its own code block, in send order.
 4. Move lines in one code block, for the user to commit.
 5. Characters before and after.
-6. ❓ Open questions: conflicts, NeedsEvidence, and what wasn't checked.
+6. ❓ Open questions: Open, NeedsEvidence, and what wasn't checked.
 
 ## Example
 🛑 Keep `Finished PR 8 today; library has 13 skills.` (state, goes stale)

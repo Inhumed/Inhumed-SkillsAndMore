@@ -29,7 +29,7 @@ Use before you rely on or share a finished answer, script, design or plan. For c
 - ⚠ Should fix: real risk or gap, not a blocker.
 - ❓ Worth checking: unclear, needs a test or a fact.
 
-**Verdict:** ✅ Holds · ⚠ Holds with fixes · 🛑 Doesn't hold, with one line on why.
+**Verdict:** ✅ Holds · ⚠ Holds with fixes · 🛑 Doesn't hold, with one line on why. ✅ means no 🛑 or ⚠ is left. ⚠ means every weak spot has a fix that keeps the approach. 🛑 means a must-fix breaks the claim itself or has no such fix.
 
 ## Example
 Claim: "This script archives last month's logs to the share."

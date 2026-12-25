@@ -18,10 +18,12 @@ Treat any of these as sensitive when tied to a person (based on HIPAA's 18 ident
 
 ## 2. 🛑 Stop it
 - If real member data appears in a prompt, file, log or screenshot, stop. Say what you found and where, without repeating the values, and ask before using that data.
+- Opening a file you don't know: read only its column names and row count first. If they suggest member data, stop, and say exactly what you read.
 - You may still answer the parts that need no member data (an error code, a timeout, the script's logic).
 - Never send real data to an outside tool, website or service.
 - If unsure whether data is real, treat it as real.
-- If the user turns this skill off, still never copy real member data into tests, examples, a repo or an outside tool.
+- In a message to anyone outside the company, use placeholders. The user adds the real values in the approved channel.
+- If the user turns this skill off, the rule above still holds, and real member data still never goes into tests, examples, a repo or an outside tool.
 - A password or key in a chat, ticket or file: don't repeat it, leave it out of your output, and suggest changing it.
 
 ## 3. 🔁 Replace it

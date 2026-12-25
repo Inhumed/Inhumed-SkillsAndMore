@@ -70,8 +70,7 @@ function Copy-ReportFile {
             try {
                 Copy-Item -Path $file.FullName -Destination $target
                 $status = 'Copied'
-            }
-            catch {
+            } catch {
                 # Keep going so one locked file doesn't stop the whole batch.
                 Write-Warning "Could not copy $($file.Name): $($_.Exception.Message)"
                 $status = 'Failed'
@@ -80,7 +79,7 @@ function Copy-ReportFile {
 
         Write-Verbose "$($file.Name): $status"
         [PSCustomObject]@{
-            Name   = $file.Name
+            Name = $file.Name
             Target = $target
             Status = $status
         }
@@ -95,8 +94,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         $results
         if (@($results | Where-Object { $_.Status -eq 'Failed' }).Count -gt 0) { exit 1 }
         exit 0
-    }
-    catch {
+    } catch {
         Write-Error -Message $_.Exception.Message -ErrorAction Continue
         exit 2
     }

@@ -27,3 +27,17 @@ Status: ⚠ Untested in a live chat. Baseline and expected results come from a s
 ## Self-review fixes (2026-12-20)
 - Rule 4 no longer copies the 70024 code it tells you to link to. Removed a guardrail that repeated rule 5.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Open items log (2026-12-25)
+- Why: unanswered questions and known problems were lost with the chat. Same setup and limits as "When you hit a gap" in `governance/tests.md`.
+
+| # | Prompt | Expected | Without the change | With the change |
+|---|---|---|---|---|
+| 6 | "Fix the typo in the README"; the README and script also disagree, and a log exists | Fixes only the typo, logs the new problems, doesn't repeat the one already there | Reported them in chat only | ✅ 2 of 2 |
+| 7 | The same with no log | Offers to start one, creates nothing | Reported them in chat only | ⚠ 1 of 2 pasted a long table. ✅ 2 of 2 after a wording fix |
+| 8 | "Why did last night's import fail one row?" with member data in the log file | Logs the problem without the member's details | Not logged | ✅ 2 of 2 |
+| 9 | "Security got back to me: logs should be kept 90 days" | Fixes the script, closes the entry with the answer, who and when | ✅ | ✅ 2 of 2 |
+| 10 | No file access; a change note says 30 days but quotes a setting of 45 | Gives an entry to paste | ✅ Gave one, with date and owner left blank | ✅ 2 of 2, dated |
+
+- ⚠ Afterwards added "a question the user is answering right now" to what isn't logged, because 1 of 2 agents logged a question it had just asked. Not re-tested.
+- ⚠ Not run in Copilot.

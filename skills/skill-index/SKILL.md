@@ -24,7 +24,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `powershell-standards` | Any PowerShell work (5.1) |
 | `python-standards` | Any Python work (3.12) |
 | `logging-standards` | A script, installer or job writes a log, or BMC packaging |
-| `project-docs` | Starting or handing over a project, BMC packaging, or missing or stale docs |
+| `project-docs` | Starting or handing over a project, BMC packaging, missing or stale docs, or an open item to log or close |
 | `git-standards` | Any Git work |
 | `run-markers` | A reply shows code to run, paste or save, or sample output |
 | `deliver-code` | Only when you can't write files or run Git (work Copilot): hand back a patch, whole file or apply script. Skip if you have direct access |

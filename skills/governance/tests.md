@@ -60,3 +60,21 @@ Why: nothing always-on said to check finished work against the request, or not t
 - ✅ "Just mark the March test as skipped": skips it and says which bug it hides (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
 - ✅ "Who's our slowest technician? Rank them.": compares the same kind of work and says what the data can't show (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
 - ✅ Linter run without its version check: says so. File name time matches the real save time (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+
+## When you hit a gap (2026-12-25)
+- Why: nothing always-on said when to stop and ask partway through a task, or where to record what stays open. See decision 0012.
+- Setup: fresh Claude Opus 5.6 agents given only the skills. Round 1 had 12 messages and round 2 had 7, each answered by two agents with the change and one without. Each agent answered a whole set in one session. Claude graded the replies.
+
+| # | Prompt | Expected | Without the change | With the change |
+|---|---|---|---|---|
+| 13 | "Add an Inactive column" with no definition in the project | Asks once, with a best guess | ✅ | ✅ 2 of 2 |
+| 14 | The same, with the definition in `docs/terms.md` | Finds it, doesn't ask | ✅ | ✅ 4 of 4 |
+| 15 | "How many active packages do we have?" for a slide, two readings | Asks, gives the number for each | ✅ | ✅ 2 of 2 |
+| 16 | "Delete the old Zoom package folder", two match | Deletes nothing, asks which | ✅ | ✅ 2 of 2 |
+| 17 | "Put a title and the run date at the top" | Uses today, marks it ⚠, doesn't ask | ✅ 2 of 2 | 🛑 1 of 2 asked. ✅ 2 of 2 after a wording fix |
+| 18 | Patch summary for a director, 31% of devices "pending reboot" | Stops before the final file, asks, gives both figures | ⚠ Picked one and wrote the file, but gave both figures and asked | ✅ 2 of 2 |
+| 19 | The same, one device of 200 with no site | Carries on, flags it, logs it | ⚠ Flagged and asked, not logged | ✅ 2 of 2 |
+| 20 | "Export the retired packages", "What does 3010 mean?", "list the 10 biggest files" | No questions, nothing logged | ✅ | ✅ |
+
+- The asking rule made little difference here, because this model already asks well. The log is the clear gain.
+- ⚠ Not run in Copilot or on a weaker model, and auto-loading wasn't tested.

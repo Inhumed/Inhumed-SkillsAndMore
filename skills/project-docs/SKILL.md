@@ -1,6 +1,6 @@
 ---
 name: project-docs
-description: Writes and reviews the README, run steps and change notes for a script, module, BMC package or repo. Use when starting or handing over a project, packaging for BMC, or when docs are missing or out of date. Not for help blocks or docstrings (use powershell-standards or python-standards), design choices (use decision-records) or log files (use logging-standards).
+description: Writes and reviews the README, run steps and change notes for a script, module, BMC package or repo. Use when starting or handing over a project, packaging for BMC, when docs are missing or out of date, or to log or close an open item. Not for help blocks or docstrings (use powershell-standards or python-standards), design choices (use decision-records) or log files (use logging-standards).
 ---
 
 # Project Docs
@@ -16,6 +16,7 @@ Write for a support tech who has never seen the project and must run or fix it i
 6. **🔄 Docs change with the code.** A change to parameters, paths, outputs or exit codes updates the README in the same commit.
 7. **🧾 Change notes for versions.** Versioned BMC packages and shared modules keep `CHANGELOG.md`: newest first, version and date, one line per change a user would notice. Plain scripts don't; Git keeps their history.
 8. **✂ Short and plain.** A script README fits on one page. Move longer material to `docs/` (for example `docs/runbook.md`) word for word, without rewording, and leave a one-line pointer where it was. Examples use fake data (`phi-safety`), and secrets appear only as placeholders such as `<ServerName>`.
+9. **❓ Open items in one log.** Unanswered questions and known problems go in `docs/open-items.md`. Read `open-items.md` in this folder before adding, closing or reviewing one.
 
 ## Example
 🛑 `To install, run the script. If it fails, check the logs.`

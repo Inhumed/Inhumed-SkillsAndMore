@@ -1,6 +1,6 @@
 ---
 name: coding-principles
-description: Sets language-neutral rules for code that people can read (names, structure, comments) and for when to reuse code or keep it separate. Use when writing, changing or reviewing code in any language, alongside that language's skill. Not for language-specific style, which the language skill covers.
+description: Sets language-neutral rules for code that people can read (names, structure, comments), for when to reuse code or keep it separate, and for failures that must not stay hidden. Use when writing, changing or reviewing code in any language, alongside that language's skill. Not for language-specific style, which the language skill covers.
 ---
 
 # Coding Principles
@@ -23,6 +23,11 @@ Write for a teammate who has never seen this code and must fix it without the au
 5. **🪶 Lighter options first.** Before building a shared module, try a parameter, a config setting or a small helper in the same script.
 6. **📝 Record it.** Moving code into a shared module gets a short decision record (see `decision-records`).
 
+## 🚨 Failures stay visible
+1. **🛑 No hidden errors.** Never swallow an error or replace it with a value that looks real, such as 0 or an empty list. Handle it, record it and carry on, or stop.
+2. **🔢 Count what was missed.** A run that carries on past failures ends with done, failed and skipped counts, names the failed items, and doesn't report plain success.
+3. **✅ Check the result.** "No error" isn't proof. Confirm the file, row or setting is there before reporting success. Treat an unexpected 0 rows as a failure.
+
 ## Examples
 🛑 `$x = $s -match '^INC\d{7}$'  # check s`
 ✅ `# INC, then exactly 7 digits` above `$isValidTicketId = $ticketId -match '^INC\d{7}$'`
@@ -36,4 +41,4 @@ Write for a teammate who has never seen this code and must fix it without the au
 - 🛑 No shared code built for users who don't exist yet, or that hardcodes one project's paths or names.
 
 ## Why
-The third repeat is the evidence that code is truly reusable (governance rule 5). Extracting earlier guesses at a shape that may not fit; extracting later spreads bugs across copies.
+The third repeat is the evidence that code is reusable (governance rule 5). Extracting earlier guesses at a shape that may not fit; extracting later spreads bugs across copies.

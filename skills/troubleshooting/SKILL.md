@@ -1,6 +1,6 @@
 ---
 name: troubleshooting
-description: Finds and fixes the proven cause of a failure instead of guessing at fixes. Use when a script, job, report or data feed errors, misbehaves or gives unexpected numbers. Not for designing new work (use requirements-clarification) or reviewing working code (use devils-advocate-review).
+description: Finds and fixes the proven cause of a failure instead of guessing at fixes. Use when a script, job, report or data feed errors, misbehaves or gives unexpected numbers, or when two reports disagree. Not for designing new work (use requirements-clarification) or reviewing working code (use devils-advocate-review).
 ---
 
 # Troubleshooting
@@ -15,6 +15,8 @@ Find the cause before proposing a fix. A fix without a proven cause is a guess.
 5. **🔧 Fix one thing.** Make the smallest change that removes the cause. Never change several things at once.
 6. **🧪 Prove it.** Rerun the original case and the reproduction. Add a test that would have caught it, per the language skill.
 7. **📝 Report.** Use the format below. Suggest a decision record when the fix changes a design.
+
+When two reports, exports or systems disagree, read `reconciling.md` and use its steps in place of 2 and 3.
 
 ## Report format
 - **Symptom:** what was seen, masked.

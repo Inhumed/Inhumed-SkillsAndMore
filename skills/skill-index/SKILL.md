@@ -13,14 +13,14 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `phi-safety` | Always: spot, stop, replace and redact member data |
 | `requirements-clarification` | An ask is vague, changes data, or will take more than a few minutes |
 | `implementation-planning` | Work has more than 3 steps, more than one file or system, or a data change |
-| `troubleshooting` | A script, job, report or feed fails or gives odd numbers |
+| `troubleshooting` | A script, job, report or feed fails or gives odd numbers, or two reports disagree |
 | `competing-hypotheses` | Weighing causes or options; `troubleshooting` calls it for failures |
 | `review-report` | Writing up a review, audit, scan or export for someone else, with citations |
 | `visual-standards` | A report, plan or doc needs a chart or diagram |
 | `technical-debt` | Looking for debt, cleanup candidates or recurring pain (read-only sweep) |
 | `devils-advocate-review` | Before relying on or sharing one finished piece of work |
 | `decision-records` | A non-obvious design choice is made |
-| `coding-principles` | Any coding work, with the language skill (readable code, reuse) |
+| `coding-principles` | Any coding work, with the language skill (readable code, reuse, visible failures) |
 | `powershell-standards` | Any PowerShell work (5.1) |
 | `python-standards` | Any Python work (3.12) |
 | `logging-standards` | A script, installer or job writes a log, or BMC packaging |
@@ -28,6 +28,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 | `git-standards` | Any Git work |
 | `run-markers` | A reply shows code to run, paste or save, or sample output |
 | `deliver-code` | Only when you can't write files or run Git (work Copilot): hand back a patch, whole file or apply script. Skip if you have direct access |
+| `session-handoff` | Moving unfinished work to a new chat, another assistant or a teammate, or starting from such a note |
 | `memory-curation` | Cleaning up or re-seeding an assistant's saved memories |
 | `skill-authoring` | Creating, fixing or reviewing a skill |
 

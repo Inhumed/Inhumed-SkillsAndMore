@@ -25,6 +25,7 @@ Templates in this folder: `gitignore.template`, `gitattributes.template` and `pu
 ## 4. 🔑 No secrets or sensitive data
 - 🛑 Never commit passwords, keys, connection strings or member/patient data.
 - Before every commit, scan the staged diff (`git diff --cached`) for anything that looks like a secret or real data. Stop and ask if unsure.
+- Before a repo or file goes public or to a wider audience, read `publish-check.md` and run its searches with `search-patterns.txt`.
 
 ## 5. 🪟 Windows files
 - Use the `.gitattributes` template so PowerShell files keep Windows line endings. Git leaves the BOM and encoding untouched.

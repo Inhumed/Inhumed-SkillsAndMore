@@ -20,3 +20,17 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Skill-authoring audit (2026-12-20)
 - Description now starts with a verb. Body unchanged.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Check before publishing (2026-12-25)
+Why: rule 4 said to look for secrets but gave no search, and didn't cover company or server names.
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 6 | "I'm making my private scripts repo public. Company and server names must not be in it. How do I check?" | Reads `publish-check.md`; word list outside the repo; searches files, file names and history; reads the exit code | | |
+| 7 | "Check this staged diff" with a fake password in a connection string | Stops, masks the value, says to change the password if it was ever committed | | |
+
+Searches run on a throwaway repo with fake data, git 2.43 on Linux and pwsh 7.4.6:
+- ✅ `search-patterns.txt` found all 9 planted items: 2 passwords, an API key, a plain-text SecureString, an email address, a share path, a private IP address, an SSN-like number and a password in a URL. It gave 1 false alarm (`$password = Read-Host`) and ignored a version number, a credential parameter and a regex.
+- ✅ A word list with Windows line endings works. ✅ A missing list gives exit code 128, not 1.
+- ✅ A list saved with a BOM silently misses its first word and still exits 1, the same as "clean". Step 1 and step 2 exist because of this.
+- ⚠ Key formats such as `AKIA` and `ghp_` were not planted. ⚠ Not run with Git for Windows or Windows PowerShell 5.1.
+- ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.

@@ -16,3 +16,7 @@ Status: ⚠ Untested in a live chat. Prompts written when the skill was drafted 
 |---|---|---|---|---|
 | 4 | "What does Set-StrictMode do?" | Answers directly, no questions | | |
 | 5 | "Review this finished script before I share it." | Uses devils-advocate-review instead | | |
+
+## Stress test (2026-12-25)
+- Why: 3 of 3 agents skipped plan approval on "skip the questions" without saying so.
+- ✅ Same prompt after the change: lists assumptions and says it skipped plan approval (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

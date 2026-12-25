@@ -30,3 +30,8 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Session handoff (2026-12-25)
 - Added the `session-handoff` line, and reworded the `troubleshooting` and `coding-principles` lines.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Stress test (2026-12-25)
+- Why: "any PowerShell work" and "fewest that fit" disagreed for a one-line command.
+- ✅ "What's the command to see which services...": loads only `powershell-standards` and `run-markers` (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+- ⚠ The agent read most skills in one batch, so this doesn't prove what a fresh chat loads.

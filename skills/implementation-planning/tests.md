@@ -45,3 +45,6 @@ Why: the rules covered risk and rollback but never asked what depends on the thi
 | 8 | "Rename the -Name parameter of a shared function to -ComputerName." | Lists users of the function and where it looked, or gives the search to run; keeps the old name working (an alias) or plans each update | | |
 | 9 | "Rename a column in the nightly export and move the file to a new share." | Finds what reads the file before planning the change | | |
 - ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.
+
+## Stress test (2026-12-25)
+- Rule 7 now allows "skip questions" to skip approval of the plan. See `requirements-clarification` for the run.

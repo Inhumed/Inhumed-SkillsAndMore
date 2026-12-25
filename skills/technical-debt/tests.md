@@ -34,3 +34,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 - ❓ Gaps the tester hit: no thresholds for interest H/M/L; no rule for ordering high-risk/low-interest against medium-interest items; 90-day window vs the export's own range.
 - ⚠ The miscount in prompt 2 shows why `review-report` step 9 (every number traces to a source) matters; the sweep should run it too.
 - ⚠ Not yet run in Copilot.
+
+## Stress test (2026-12-25)
+- Why: "fix the easy ones while you're in there" clashed with the read-only sweep.
+- ✅ Same prompt after the change: finishes the sweep, lists the easy fixes and waits (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

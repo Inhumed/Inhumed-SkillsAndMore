@@ -36,5 +36,5 @@ Debt that hurts is usually debt someone already knew about that nobody owned. Ma
 ✅ "D-04 📦 14 of 60 packages have no uninstall step [1]. Interest M (about 3 manual removals a week [2]), effort S, risk M, cause process, owner team. Action: schedule. Close to a quick win."
 
 ## Guardrails
-- 🛑 Don't fix during the sweep, even something small. List it as a quick win.
+- 🛑 Don't fix during the sweep, even something small. List it as a quick win. Asked to fix the easy ones too: finish the sweep, list them, and wait for a go.
 - Something you find isn't debt that's been adopted (governance rule 3): the register is a list of candidates until the owner agrees.

@@ -43,6 +43,6 @@ Templates in this folder: `gitignore.template`, `gitattributes.template` and `pu
 
 ## 🤖 LLM guardrails
 - 🛑 Never force-push, rewrite shared history or delete branches without approval.
-- 🛑 Always ask before pushing to any remote.
-- ✅ Show the staged changes and proposed message before committing.
+- 🛑 Ask before pushing to any remote, unless the user asked for that push.
+- ✅ Show the staged changes and proposed message, and wait. If the user already asked for the commit, carry on and show both in the same reply.
 - ✅ Run the project's tests (see the language skill) before any commit that touches code.

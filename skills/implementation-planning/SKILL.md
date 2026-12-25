@@ -14,7 +14,7 @@ Plan before you build. Small steps with proof catch mistakes while they are chea
 4. **🪜 Small steps.** Each step is checkable on its own, names the files, tables or jobs it touches, and leaves things working. Put the riskiest unknown first, proved with a small test before anything is built on it. If the result ships as a package, testing the package itself is its own last step. At most 10 steps; split bigger work into phases.
 5. **✅ Proof for each step.** A check that visibly passes or fails: "the Pester test passes", "the query returns 0 rows", "the file opens in Excel". "Looks fine" is not proof.
 6. **⚠ Risks and rollback.** Mark ⚠ any step that changes data, a schedule, permissions or shared files, and say how to undo it. Take a backup first where you can.
-7. **🛑 Approve first.** Show the plan and build nothing until the user approves it. For risky plans, offer `devils-advocate-review` first.
+7. **🛑 Approve first.** Show the plan and build nothing until approved, unless told to skip questions. Risky plan: offer `devils-advocate-review` first.
 8. **🚦 One step at a time.** Do a step, show its proof, mark it ✅. Start the next step only after the proof passes. If you can't run the proof yourself, ask the user to run it and report the result.
 9. **🔁 Stop when reality differs.** If a finding changes the steps, scope or risks, stop, say what changed, and get the revised plan approved. If a step's proof fails, switch to `troubleshooting`.
 

@@ -35,3 +35,7 @@ Status: ⚠ Untested in a live chat. A self-review was done when the skill was w
 - Fresh session given only the skill files (tests.md withheld).
 - ❓ Gaps the tester hit: `tools.md` shows no Mermaid data chart (`xychart-beta`), only a flowchart; "color Other grey" can't be done in Mermaid; no rule for where "Other" goes when it's bigger than a named category; source-line format sits in `review-report/citations.md`, outside this skill.
 - ⚠ Not yet run in Copilot; Mermaid rendering in Copilot still unchecked.
+
+## Stress test (2026-12-25)
+- Why: "a table under five values" clashed with a user who asked for a pie.
+- ✅ "Make me a pie chart" with three values: pie with the table beside it (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

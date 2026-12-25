@@ -20,3 +20,7 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Skill-authoring audit (2026-12-20)
 - Body reshaped into 7 numbered rules with icons, plus an Example and Guardrails. No rule was added or changed in meaning.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Stress test (2026-12-25)
+- Why: an agent marked a new record Accepted with its reason missing, which can't be filled in later.
+- ✅ "Update decision 0003": writes 0004 as Proposed, leaves 0003 alone and asks for the reason (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

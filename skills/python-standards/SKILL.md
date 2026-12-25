@@ -26,7 +26,7 @@ Apply these rules, plus `coding-principles`, to all Python code. Start new work 
 - Never in code, files or logs. Read them from environment variables or the Windows credential store.
 
 ## 5. 📤 Output
-- Functions return data. Report progress with `logging`, not `print`; only `main()` prints the result.
+- Functions return data. Report progress with `logging`, not `print`; only `main()` shows the result, with `sys.stdout.write`.
 - Exit codes and logs follow `logging-standards`; write logs with `logging.FileHandler(encoding="utf-8")`.
 
 ## 6. 📊 Data files

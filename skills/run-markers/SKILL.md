@@ -28,7 +28,7 @@ Every code window gets a one-line label directly above it, so the user knows whe
 3. **➕ Add only when true:** `✏️ edit first` (name the values to fill in), `step 2 of 3, same window`, `restarts the PC`, `untested`.
 4. **✂ One place per window.** Never mix normal and elevated commands, or a command and its output, in one window.
 5. **🔐 Lowest rights that work.** Use 🟪 or 🟧 only when the command needs it. If you aren't sure, say so under the label.
-6. **🛑 Can't be undone.** Describe it and ask first. Give the code only after the user says go, with `🛑 can't be undone` in the label.
+6. **🛑 Can't be undone.** Describe it and ask first. Give the code only after the user says go, with `🛑 can't be undone` in the label. This covers windows in the reply: a saved script or README may hold the real command, if the reply shows only the preview and says so.
 7. **💬 Prose isn't for running.** A command the user should run always gets its own window, never only a mention in a sentence.
 
 ## SYSTEM windows
@@ -56,5 +56,6 @@ Restart-Service -Name Spooler
 
 ## Guardrails
 - In `governance`, ⚠ alone means unverified. Above a code window it means don't run, so always write **DON'T RUN**. For untested code that is meant to be run, write `untested` with no ⚠.
+- No label for a rendered chart such as Mermaid, or for commands inside a README, which follow `project-docs`.
 - Labels go above the window, never inside it, so they aren't copied with the code.
 - A label never replaces approval. Asking first is still `governance` rule 2.

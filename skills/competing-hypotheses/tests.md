@@ -24,3 +24,7 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 ## Self-review fixes (2026-12-20)
 - Confidence is written as High, Moderate or Low; ✅ and ⚠ now mark only the facts it rests on, matching the governance legend.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Stress test (2026-12-25)
+- Why: no rule for scoring options instead of causes, or for a tie. Steps 4 and 6 now cover both.
+- ⚠ Not re-run after the change.

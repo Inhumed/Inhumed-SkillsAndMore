@@ -58,3 +58,6 @@ Any number in the report that isn't on this list, or derived from it and shown h
 - Fresh sessions given only the skill files (tests.md withheld). Near misses checked by routing against skill-index.
 - ❓ Gaps the tester hit: no rule for when an export has no export date or JQL (it used the file date and marked ❓); no rule for showing a chart in a Markdown report; unclear whether unused template sections are dropped or marked "not asked".
 - ⚠ Not yet run in Copilot.
+
+## Stress test (2026-12-25)
+- Added a lower size limit, and a file name without a project. ⚠ Not re-run after the change.

@@ -10,7 +10,7 @@ Record any non-obvious choice someone might later ask "why did we do it this way
 ## Rules
 1. **📂 Where.** Save in `docs/decisions/` in each project, starting from `template.md` in this folder.
 2. **🔢 Name.** A 4-digit number and a short title: `0001-use-pester-5.md`, `0002-share-repo-for-team-scripts.md`.
-3. **🚦 Status.** One of **Proposed**, **Accepted**, **Replaced by NNNN**.
+3. **🚦 Status.** One of **Proposed**, **Accepted**, **Replaced by NNNN**. Keep it Proposed until the reason is known, since an accepted record can't be filled in later. A replaced record changes status only when the new one is Accepted.
 4. **⚖ Alternatives.** List the real options considered, including "do nothing", and why each lost.
 5. **⚠ Consequences.** Include the downsides, not just the benefits.
 6. **📏 Short.** Keep each record under one page.

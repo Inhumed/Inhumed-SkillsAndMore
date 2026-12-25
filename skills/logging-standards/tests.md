@@ -37,3 +37,8 @@ Status: ⚠ Untested in a live chat. Baseline and expected results come from a s
 ## Revision 2026-12-22: retention only for recurring scripts
 - Rule 7 now covers only scripts that run regularly, such as remediations and scheduled jobs. One-time installs, uninstalls, repairs and fixes get no cleanup code (repo owner's decision). Prompts 1 to 3 updated, prompt 6 added.
 - ⚠ Not yet run in a live chat.
+
+## Stress test (2026-12-25)
+- Why: 3 of 3 agents had to guess the exit codes for a weekly script BMC runs directly, and made up a project name for the log.
+- ✅ After the change: uses 0, 1, 2 and leaves the project part out (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).
+- ⚠ Rule 1 was reworded after the run ("Scripts BMC runs") and not re-run.

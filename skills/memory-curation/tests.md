@@ -28,3 +28,7 @@ Status: ⚠ Untested in a live chat. Ported from the repo owner's earlier curate
 - ✅ Added T0 member-data check (`phi-safety`).
 - ✅ Project-specific particulars removed; Copilot menu path marked ⚠ unverified.
 - ⚠ Original skill said "plain ASCII" for replacement messages; changed to "plain text" so icons aren't banned. Revert if Copilot memory rejects non-ASCII.
+
+## Stress test (2026-12-25)
+- Why: read literally, T2 marked nearly every entry NeedsEvidence when only a list was given, and a stated fact had no home.
+- ✅ Ten-entry list with no files: T2 listed under not checked, a stated team kept, member data dropped without repeating it (Claude Opus 5.6, one fresh agent given only the skills, 2026-12-25).

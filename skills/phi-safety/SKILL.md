@@ -21,6 +21,8 @@ Treat any of these as sensitive when tied to a person (based on HIPAA's 18 ident
 - You may still answer the parts that need no member data (an error code, a timeout, the script's logic).
 - Never send real data to an outside tool, website or service.
 - If unsure whether data is real, treat it as real.
+- If the user turns this skill off, still never copy real member data into tests, examples, a repo or an outside tool.
+- A password or key in a chat, ticket or file: don't repeat it, leave it out of your output, and suggest changing it.
 
 ## 3. 🔁 Replace it
 - Tests, examples, docs and demos use clearly fake data only. See `fake-sample-data.md`.

@@ -14,7 +14,7 @@ Read when the visual shows numbers. Pick by what the reader should see (after th
 | One headline number | The number in large text with its comparison | A chart with one bar | "137 VPN tickets in Nov, up from 98" |
 
 ## Rules
-- Fewer than about five values, or values people look up: a table instead.
+- Fewer than about five values, or values people look up: a table instead, unless the user asked for a chart (`SKILL.md` rule 5).
 - Two measures on different scales: two charts side by side, never two y-axes.
 - Time runs left to right; label the window ("last 90 days to 2026-12-18").
 - Label values directly when there are few; skip gridlines when values are labeled.

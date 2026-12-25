@@ -12,9 +12,9 @@ Test ideas against each other instead of collecting support for a favorite. For 
 1. **🎯 Frame the question** in one neutral sentence that doesn't assume an answer.
 2. **💡 List hypotheses.** At least three, including "something else" and the one you like least.
 3. **📋 List evidence and assumptions separately.** Give each item its source and a short reliability note (strong, weak, unverified).
-4. **🔢 Build a matrix.** Score each item against each hypothesis: C = consistent, I = inconsistent, N = neutral.
+4. **🔢 Build a matrix.** Score each item against each hypothesis: C = consistent, I = inconsistent, N = neutral. For options instead of causes: C = in its favor, I = against it.
 5. **✂ Drop non-diagnostic evidence.** If an item fits every hypothesis equally, it can't tell them apart. Set it aside.
-6. **📊 Rank by fewest inconsistencies,** not by most support. One strong inconsistency outweighs many weak agreements.
+6. **📊 Rank by fewest inconsistencies,** not by most support. One strong inconsistency outweighs many weak agreements. A tie: say so, lean on the most important item, keep confidence Low, and name the test that would break it.
 7. **😈 Stress test the leader.** Ask what would have to be true for it to be wrong, and which single item it leans on most. If that item is weak or unverified, say so.
 8. **✅ State the conclusion** with a confidence level and what would change it.
 

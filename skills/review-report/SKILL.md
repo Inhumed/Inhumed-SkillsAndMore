@@ -20,7 +20,7 @@ Keep them apart and label them in the report.
 4. **📌 Observe.** List what the data shows, each with its citation.
 5. **🧠 Conclude only when asked why.** Run `competing-hypotheses`; keep the runner-up explanations visible.
 6. **📊 Visualize where it helps,** with `visual-standards`.
-7. **✍ Write answer first** in the given template, or `template-summary-report.md` by default. For items to track, use `template-findings-register.md`. Save as `<Subject>-<Project>-<Type>-yyyyMMdd_HHmmss.md`.
+7. **✍ Write answer first** in the given template, or `template-summary-report.md` by default. For items to track, use `template-findings-register.md`. Save as `<Subject>-<Project>-<Type>-yyyyMMdd_HHmmss.md`, without the Project part if there is no shorthand.
 8. **📗 Build the Excel copy** when asked, per `workbook-layout.md`.
 9. **✅ Check before delivering:** every number traces to a cited source, every conclusion has its caveat, and "Not checked" lists what was out of scope or unavailable.
 
@@ -31,5 +31,6 @@ Question: "Why are VPN tickets up?"
 
 ## Guardrails
 - 🛑 Never invent, round away or "estimate" a number that isn't in a cited source. Mark it ❓ instead.
+- A summary of a few sentences doesn't need this skill.
 - Name systems and roles, never blame a person.
 - This skill reports. Fixes go to `implementation-planning`.

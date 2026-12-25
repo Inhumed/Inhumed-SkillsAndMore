@@ -22,7 +22,7 @@ Ask before you build. A wrong guess costs more than one round of questions.
 6. **📝 End with a brief, then wait.** Write the brief below and start only after the user confirms it. Anything that changes or deletes data stays 🛑 until approved.
 7. **🔒 Member data.** If real member data comes up, apply `phi-safety` before anything else.
 
-The user can say "skip questions" at any time. Then list your assumptions as ⚠ and start.
+The user can say "skip questions" at any time. Then list your assumptions as ⚠ and start. This also skips plan approval in `implementation-planning`; say that you skipped it. It covers writing the work, never running anything that changes or deletes data.
 
 ## Brief format
 - **Goal:** one sentence.

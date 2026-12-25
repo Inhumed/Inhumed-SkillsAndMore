@@ -5,7 +5,7 @@ description: Lists every SkillsAndMore skill and when to load it. Use at the sta
 
 # Skill Index
 
-**Always on:** load `governance` and `phi-safety` in every chat. Load the others only when the task needs them, and load the fewest that fit.
+**Always on:** load `governance` and `phi-safety` in every chat. Load the others only when the task needs them, and load the fewest that fit. A one-line command needs only its language skill and `run-markers`; a summary of a few sentences or a one-value edit needs none.
 
 | Skill | Load when |
 |---|---|

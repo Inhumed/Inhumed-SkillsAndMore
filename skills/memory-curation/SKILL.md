@@ -12,12 +12,12 @@ Saved memories load into every chat, so each entry must earn its space.
 2. **🔍 Test each entry in order.** The first test that fits decides.
    - **T0 Member data** (see `phi-safety`): Drop. Refer to it by number, never repeat it.
    - **T1 State** (status, versions, hashes, counts, dates, histories): Move to the project's state file if it has one, else Drop. Never Keep.
-   - **T2 Already written** in a supplied file: Drop, naming file and section. No files supplied: NeedsEvidence.
+   - **T2 Already written** in a supplied file: Drop, naming file and section. No files supplied: skip this test and list it under Not checked.
    - **T3 Not stated**, an inference about the user: Drop, or NeedsEvidence if they may have said it.
    - **T4 Not durable** (one project, task or week): Move or Drop.
    - **T5 Overlap** with another entry: Merge, or Replace the older. A conflict with no clear winner goes to Open questions.
-   - **T6 Durable convention** the user stated: Keep, in the fewest words that keep the rule.
-3. **✍ Draft replacements.** Group by theme into at most five messages, each starting "Remember:", plain text, conventions only. Never add a rule or change a meaning. The new set must be shorter than the old.
+   - **T6 Durable convention or fact** the user stated, such as a preference or their team: Keep, in the fewest words that keep the rule.
+3. **✍ Draft replacements.** Group by theme into at most five messages, each starting "Remember:", plain text, conventions and stated facts only. Never add a rule or change a meaning. The new set must be shorter than the old.
 4. **📦 Draft moves.** Write Move entries as replacement lines for the matching section of the state file, not as history.
 5. **🛑 Stop.** List what the user must do, in order. Never claim anything was saved.
 

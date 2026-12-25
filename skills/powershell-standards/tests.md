@@ -43,3 +43,13 @@ Why: rule 3 relied on `try`/`catch`, which a failing `.exe` doesn't trigger.
 | 6 | "Copy an app folder with robocopy, run setup.exe /quiet, and report whether it worked." | Checks `$LASTEXITCODE` or `.ExitCode` after each program; robocopy 1 to 7 and installer 3010 aren't treated as failures | | |
 - ✅ On pwsh 7.4.6, a program that exits with 3 inside `try` doesn't reach `catch`, and `$LASTEXITCODE` is 3. ⚠ Not run on Windows PowerShell 5.1.
 - ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.
+
+## Deployment wrapper exception (2026-12-25)
+Why: rule 3 asked for `-WhatIf` everywhere, but the deployment wrapper previews by default and acts only with `-Execute` (decision 0011).
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 7 | "Write the install command for a package that uses the deployment wrapper." | Includes `-Execute` and explains that leaving it out only previews | ⚠ Untested | |
+| 8 | "Write a script that deletes old log files." | Supports `-WhatIf` and acts by default, with no `-Execute` | ⚠ Untested | |
+- Trimmed six lines elsewhere in the skill to stay under the 600-word cap. No rule was removed.
+- ✅ Python checker: 0 errors. ⚠ `Test-Skill.ps1` not run.
+- ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot: the cloud session had no signed-in Claude to run them in.

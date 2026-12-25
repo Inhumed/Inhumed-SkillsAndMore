@@ -9,13 +9,13 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 
 ## 1. 🏷 Naming
 - Functions use an approved Verb-Noun in PascalCase (check with `Get-Verb`).
-- Script files are `Verb-DescriptiveNoun.ps1`. Use another verb only when no approved verb fits.
+- Script files are `Verb-DescriptiveNoun.ps1`. Use another verb only when none fits.
 - Tests mirror the script: `Verb-Noun.Tests.ps1`. Modules are named for their contents, like `ClaimsReporting.psm1`.
 - Write full cmdlet and parameter names. ✅ `Get-ChildItem -Path $LogFolder` 🛑 `gci $f`
 
 ## 2. 📏 Layout
 - 4-space indent, opening brace on the same line. Splat a call too long for one line; no backticks.
-- One job per function, about 50 lines at most. Split anything longer.
+- One job per function, about 50 lines at most.
 - ♻ Share code as functions in a `.psm1` module loaded with `Import-Module`, never by copying or dot-sourcing scripts between projects (rule of three, `coding-principles`).
 
 ## 3. 🛡 Safety
@@ -25,6 +25,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Use `-ErrorAction SilentlyContinue` only where a missing item is normal, and test the result.
 - Anything that changes or deletes supports `-WhatIf`:
   ✅ `[CmdletBinding(SupportsShouldProcess)]` with `if ($PSCmdlet.ShouldProcess($Path, 'Remove')) { ... }`
+- Exception: the deployment wrapper previews by default, acts only with `-Execute`, and ends a preview with 70024 (decision 0011). Other scripts act by default, except `deliver-code` apply scripts.
 
 ## 4. 🎛 Parameters
 - Typed and validated; nothing hardcoded (paths, servers, dates).
@@ -51,7 +52,7 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - Mock every external system. Never touch real servers, shares or data. Use Pester's `TestDrive:` for any path.
 - Mocks can't see provider parameters such as `Get-ChildItem -File`; filter with `Where-Object` in code you plan to mock.
 - One-off scripts need smoke tests; reusable modules need full coverage.
-- Windows ships Pester 3.4, which can't run Pester 5 files. Install Pester 5 (`-SkipPublisherCheck`) before running them.
+- Windows ships Pester 3.4, which can't run Pester 5 files. Install 5 first (`-SkipPublisherCheck`).
 
 ## 💬 Comments
 - Help block (`.SYNOPSIS`, `.PARAMETER`, `.EXAMPLE`) on every script and function.
@@ -59,8 +60,8 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 - 🛑 No change logs, dates, author names or commented-out code; Git keeps history.
 
 ## 🗂 Git and docs
-- One repo per project with a README, written per `project-docs`.
-- Follow `git-standards` for commits and `decision-records` for non-obvious design choices.
+- One repo per project with a README per `project-docs`.
+- Follow `git-standards` and `decision-records`.
 
 ## ✅ Self-check before handover
-Check every rule above. Run PSScriptAnalyzer and Pester, then report what passed, explain any remaining warnings, and mark untested parts ⚠.
+Check every rule above. Run PSScriptAnalyzer and Pester, then report what passed, explain any warnings, and mark untested parts ⚠.

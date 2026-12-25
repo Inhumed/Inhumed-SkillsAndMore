@@ -9,7 +9,7 @@ Assistants start with `AGENTS.md`, which tells them to read `skills/skill-index/
 Every skill folder also has a `tests.md`: the prompts that prove the skill works, and their results. It is for people; the model doesn't need to load it.
 
 - `skills/skill-index/SKILL.md` — one-line index of every skill.
-- `skills/governance/SKILL.md` — the 5 core rules and icon legend. Load at the start of every thread.
+- `skills/governance/SKILL.md` — the 5 core rules, when to ask or carry on, and the icon legend. Load at the start of every thread.
 - `skills/governance/law-mapping.md` — how the original 16 laws map to the 5 rules. For your reference only; the model does not need it.
 - `skills/phi-safety/` — spot, stop, replace and redact member data. Always on.
   - `SKILL.md` — HIPAA identifier checklist, stop rule, masking, keep it out of code.
@@ -53,8 +53,9 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `SKILL.md` — the 8 rules, shared module and self-check.
   - `exit-codes.md` — deployment wrapper and pass-through exit codes for BMC packages.
   - `folders.md` — the `C:\Install` layout for BMC packages (Applications, Dependencies, Tools, Configurations, Fixes, Provisioning, plus Logs).
-- `skills/project-docs/` — READMEs, run steps, BMC deployment sections and change notes. Load when starting or handing over a project, or packaging for BMC.
-  - `SKILL.md` — the 8 rules, example and self-check.
+- `skills/project-docs/` — READMEs, run steps, BMC deployment sections and change notes. Load when starting or handing over a project, packaging for BMC, or logging an open item.
+  - `SKILL.md` — the 9 rules, example and self-check.
+  - `open-items.md` — format and rules for a project's `docs/open-items.md`, the log of unanswered questions and known problems.
   - `template-readme.md` / `template-changelog.md` — copy into a project as `README.md` / `CHANGELOG.md`.
 - `skills/git-standards/` — Git rules for commits, branches, GitHub or share remotes, secrets and Windows files. Load whenever a task involves Git.
   - `SKILL.md` — rules 1-8 and LLM guardrails.

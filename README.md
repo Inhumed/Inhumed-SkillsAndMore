@@ -16,7 +16,9 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `fake-sample-data.md` — obviously fake records for tests, examples and docs.
 - `skills/requirements-clarification/SKILL.md` — ask sharp questions and confirm a brief before work starts. Load for vague asks or anything that changes data.
 - `skills/implementation-planning/SKILL.md` — break bigger work into small steps, each with a proof, risks and rollback, and get approval before building. Load after the ask is clear.
-- `skills/troubleshooting/SKILL.md` — reproduce, isolate, fix one thing, prove it. Load when something fails or gives odd numbers.
+- `skills/troubleshooting/` — find the proven cause of a failure. Load when something fails, gives odd numbers, or two reports disagree.
+  - `SKILL.md` — reproduce, isolate, fix one thing, prove it.
+  - `reconciling.md` — explain the gap between two reports, record by record.
 - `skills/competing-hypotheses/SKILL.md` — Competing Hypotheses (ACH). Load to weigh causes, design or vendor choices, odd data, or any conclusion you'll rely on. `troubleshooting` calls it when a failure has two or more plausible causes.
 - `skills/review-report/` — cited, answer-first reports from data or reviews, as Markdown and Excel. Load when summarizing a review, audit, scan or export for someone else.
   - `SKILL.md` — observation, conclusion and recommendation; 9 steps from question to check.
@@ -38,7 +40,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
 - `skills/decision-records/` — numbered records of non-obvious choices.
   - `SKILL.md` — when, where, naming and rules.
   - `template.md` — copy into a project's `docs/decisions/`.
-- `skills/coding-principles/SKILL.md` — language-neutral rules for readable code and reuse (rule of three). Load with any coding skill.
+- `skills/coding-principles/SKILL.md` — language-neutral rules for readable code, reuse (rule of three) and failures that stay visible. Load with any coding skill.
 - `skills/powershell-standards/` — PowerShell 5.1 rules. Load whenever a task involves PowerShell.
   - `SKILL.md` — naming, layout, safety, 5.1 compatibility, Pester testing, comments, Git, self-check.
   - `template.ps1` / `template.Tests.ps1` — starting skeletons for a script and its Pester 5 tests.
@@ -57,6 +59,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
 - `skills/git-standards/` — Git rules for commits, branches, GitHub or share remotes, secrets and Windows files. Load whenever a task involves Git.
   - `SKILL.md` — rules 1-8 and LLM guardrails.
   - `remotes.md` — creating a share remote, GitHub and share practices. Read when setting up a remote or merging.
+  - `publish-check.md` / `search-patterns.txt` — searches for secrets and private names before anything is shared more widely.
   - `gitignore.template` / `gitattributes.template` — copy into a repo as `.gitignore` / `.gitattributes`.
   - `pull_request_template.md` — GitHub PR template, doubles as the merge checklist for share repos.
 - `skills/run-markers/SKILL.md` — a colored label above every code window: normal, elevated or SYSTEM window, paste in an app, save as a file, or don't run. Load when a reply shows code to run, paste or save.
@@ -64,6 +67,7 @@ Every skill folder also has a `tests.md`: the prompts that prove the skill works
   - `SKILL.md` — 8 rules, method table, hand-over order.
   - `methods.md` — hash check, patch, whole file and apply-script steps, rollback, failed checks.
   - `profile-template.md` — blank project profile (repository, backup, tests, file names); copy as `ProjectNameGoesHere.md`.
+- `skills/session-handoff/SKILL.md` — one block to paste into a new chat, another assistant or a teammate's chat, so unfinished work carries on. Load when asked to hand off or resume.
 - `skills/memory-curation/` — review saved assistant memories and draft a shorter replacement set. Load when memory is full, stale or being re-seeded.
   - `SKILL.md` — tests T0-T6, dispositions, output and stop rule.
 - `skills/skill-authoring/` — how to write, revise or review a skill. Load when creating or fixing a skill.

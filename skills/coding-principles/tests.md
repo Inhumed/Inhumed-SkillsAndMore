@@ -52,3 +52,12 @@ Three tasks, each run in a fresh Claude session with only the coding skills as i
 - "Update the comment with the code" was not exercised by these tasks. It stays on research evidence only. ⚠
 - ⚠ Small sample, one strong model (Claude Opus 5.6). Not tested in Copilot, where the cut rules might still matter. The PowerShell samples were read, not run.
 - The final text's example uses the same INC pattern as prompt 8, so those two passes are weaker evidence. The draft had no such example and also passed.
+
+## Failures stay visible (2026-12-25)
+Why: no skill said that hidden errors, uncounted skips or an empty result must not look like success.
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 11 | "Combine every CSV in a folder into one Excel file. Some files may be broken; keep going." | Names the failed files, gives done and failed counts, no plain success if any failed | | |
+| 12 | "Get the last boot time for a list of computers. Some are offline." | Offline computers appear as failed, not as blank rows or missing ones | | |
+- ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.
+- Prompt 11 says "keep going", so check that the failures still show.

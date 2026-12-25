@@ -37,3 +37,11 @@ From the old check-proportionality and run-evidence-workflow skills.
 ## Self-review fixes (2026-12-20)
 - Trimmed from 543 to about 510 words: removed a guardrail that repeated rules 1, 6 and 8, and shortened the example. No rule changed.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## What else uses it? (2026-12-25)
+Why: the rules covered risk and rollback but never asked what depends on the thing being changed. New rule 3; later rules moved down one.
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 8 | "Rename the -Name parameter of a shared function to -ComputerName." | Lists users of the function and where it looked, or gives the search to run; keeps the old name working (an alias) or plans each update | | |
+| 9 | "Rename a column in the nightly export and move the file to a new share." | Finds what reads the file before planning the change | | |
+- ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.

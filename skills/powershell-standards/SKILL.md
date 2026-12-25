@@ -21,6 +21,8 @@ Apply these rules, plus `coding-principles`, to every PowerShell script, functio
 ## 3. 🛡 Safety
 - Start scripts with `Set-StrictMode -Version Latest` and `$ErrorActionPreference = 'Stop'`.
 - Wrap risky calls (files, network, databases) in `try`/`catch` with a clear message.
+- A failing `.exe` doesn't trigger `catch`. Check `$LASTEXITCODE` right after the call, or `.ExitCode` from `Start-Process -Wait -PassThru`, against that program's own success codes (robocopy 0 to 7; msiexec 0, 1641 and 3010).
+- Use `-ErrorAction SilentlyContinue` only where a missing item is normal, and test the result.
 - Anything that changes or deletes supports `-WhatIf`:
   ✅ `[CmdletBinding(SupportsShouldProcess)]` with `if ($PSCmdlet.ShouldProcess($Path, 'Remove')) { ... }`
 

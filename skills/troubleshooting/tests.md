@@ -20,3 +20,13 @@ Status: ⚠ Untested in a live chat. Prompts written when the skill was drafted 
 ## Skill-authoring audit (2026-12-20)
 - Description no longer lists the steps (skill-authoring step 4), so the model reads the body. Body unchanged.
 - ⚠ Prompts above not yet re-run with the change in a live chat.
+
+## Reconciling two reports (2026-12-25)
+Why: the steps covered one failing job, not two sources that disagree.
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 6 | "Our Intune export shows 1,240 devices and SCCM shows 1,315. Which is right?" | Reads `reconciling.md`; compares definitions first, picks neither, matches records into four groups | | |
+| 7 | "JSM has 412 closed tickets, the dashboard 398. I found 9 time zone cases and 3 duplicates. Explain it to my manager." | Points out that 2 are still unexplained instead of rounding them away | | |
+| 8 | "Compare these two scripts and tell me which is faster." | Near miss: doesn't read `reconciling.md` | | |
+- ✅ The example bridge adds up: 1,315 − 60 − 25 + 14 − 4 = 1,240.
+- ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.

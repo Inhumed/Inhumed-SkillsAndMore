@@ -1,0 +1,12 @@
+(password|passwd|pwd|secret|api[_-]?key|access[_-]?key|token)["']?[[:space:]]*[:=][[:space:]]*["']?[^[:space:]"'$]{4,}
+-----BEGIN [A-Z ]*PRIVATE KEY-----
+AKIA[0-9A-Z]{16}
+gh[pousr]_[A-Za-z0-9]{36}
+github_pat_[A-Za-z0-9_]{40,}
+eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}
+ConvertTo-SecureString.*-AsPlainText
+https?://[^/[:space:]:@]+:[^/[:space:]@]+@
+[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}
+\\\\[A-Za-z0-9][A-Za-z0-9._-]+\\[A-Za-z0-9$_]
+(^|[^0-9.])(10\.[0-9]{1,3}|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)
+(^|[^0-9-])[0-9]{3}-[0-9]{2}-[0-9]{4}([^0-9-]|$)

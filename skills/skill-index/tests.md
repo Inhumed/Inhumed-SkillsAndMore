@@ -26,3 +26,7 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 - Row 4 (read first in every thread) is covered by the project instructions, verified 2026-12-19.
 - ⚠ Not yet run in Copilot.
 - ✅ Fixed after the run: "load the fewest that fit" added. Re-run of prompts 1-3: ✅ defers competing-hypotheses and requirements-clarification unless needed; prompt 3 still picks 4 skills, which is defensible for new work.
+
+## Session handoff (2026-12-25)
+- Added the `session-handoff` line, and reworded the `troubleshooting` and `coding-principles` lines.
+- ⚠ Prompts above not yet re-run with the change in a live chat.

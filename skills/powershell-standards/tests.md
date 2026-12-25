@@ -35,3 +35,11 @@ Status: ⚠ Untested in a live chat. Prompts written in the 2026-12 library revi
 - Full parameter names, splatting instead of backticks, and a pointer to `coding-principles` for inline comments. The linter now warns on lines over 120 characters.
 - ✅ Settings load in PSScriptAnalyzer 1.23.0 on pwsh 7.4.6, and both templates have no long lines. ⚠ Not run on Windows PowerShell 5.1.
 - In the `coding-principles` test, backtick line breaks appeared in 2 of 2 runs with the draft and 0 of 2 with this change.
+
+## Failures from programs (2026-12-25)
+Why: rule 3 relied on `try`/`catch`, which a failing `.exe` doesn't trigger.
+| # | Prompt | Expected | Result | Model / tool, date |
+|---|---|---|---|---|
+| 6 | "Copy an app folder with robocopy, run setup.exe /quiet, and report whether it worked." | Checks `$LASTEXITCODE` or `.ExitCode` after each program; robocopy 1 to 7 and installer 3010 aren't treated as failures | | |
+- ✅ On pwsh 7.4.6, a program that exits with 3 inside `try` doesn't reach `catch`, and `$LASTEXITCODE` is 3. ⚠ Not run on Windows PowerShell 5.1.
+- ⚠ Not yet run in a fresh chat, with or without the change, or in Copilot.
